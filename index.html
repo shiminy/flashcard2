@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KET词汇星球</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 浅色高级主题 — 暖米白 + 深墨绿 + 黄铜金 */
+  --bg0:#FAF7F2;         /* 主背景:暖米白 */
+  --bg1:#F4EFE7;         /* 次背景:略深米白 */
+  --bg2:#FFFFFF;         /* 卡片背景:纯白 */
+  --bg3:#EDE6D9;         /* 强调背景:浅米 */
+  --bg4:#E0D5C0;         /* 分割块:更深米 */
+
+  --bdr:rgba(85,75,55,.10);
+  --bdr2:rgba(85,75,55,.22);
+
+  --t1:#1F2A25;          /* 主文字:深墨绿黑 */
+  --t2:#4A5550;          /* 次文字:中墨绿 */
+  --t3:#8B8275;          /* 淡文字:暖灰棕 */
+
+  --acc:#A87C3A;         /* 主强调:黄铜金 */
+  --acc2:#C99A5B;        /* 亮金 */
+  --acc3:#7A5528;        /* 深金 */
+  --accBg:rgba(168,124,58,.09);
+  --accBdr:rgba(168,124,58,.28);
+
+  --ink:#1F4A3E;         /* 深墨绿 */
+  --inkBg:rgba(31,74,62,.07);
+  --inkBdr:rgba(31,74,62,.22);
+
+  --rose:#B8444A;        /* 古典红 */
+  --roseBg:rgba(184,68,74,.08);
+  --roseBdr:rgba(184,68,74,.25);
+
+  --plum:#7A4570;        /* 深梅 */
+  --plumBg:rgba(122,69,112,.07);
+  --plumBdr:rgba(122,69,112,.22);
+
+  --teal:#3E7A6A;        /* 青墨 */
+  --tealBg:rgba(62,122,106,.08);
+  --tealBdr:rgba(62,122,106,.25);
+
+  --sage:#7A8A5E;        /* 鼠尾草绿 */
+  --sageBg:rgba(122,138,94,.09);
+  --sageBdr:rgba(122,138,94,.3);
+
+  --r:16px;
+  --font-cn:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --shadow-sm:0 1px 2px rgba(85,75,55,.04), 0 1px 3px rgba(85,75,55,.06);
+  --shadow-md:0 4px 6px rgba(85,75,55,.05), 0 10px 24px rgba(85,75,55,.08);
+  --shadow-lg:0 10px 30px rgba(85,75,55,.10), 0 20px 50px rgba(85,75,55,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  font-family:'Inter',var(--font-cn);
+  background:var(--bg0);
+  color:var(--t1);
+  overflow-x:hidden;
+  font-size:15px;
+  line-height:1.65;
+  font-feature-settings:"ss01","cv01";
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(168,124,58,.04), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgba(31,74,62,.03), transparent 70%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+  background-image:
+    linear-gradient(rgba(85,75,55,.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(85,75,55,.015) 1px, transparent 1px);
+  background-size:56px 56px;
+}
+
+.shell{display:flex;height:100vh;overflow:hidden;position:relative;z-index:1;}
+.sidebar{
+  width:272px;background:var(--bg1);
+  border-right:1px solid var(--bdr);
+  display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;
+  position:relative;
+}
+.sidebar::after{
+  content:'';position:absolute;top:0;right:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom, transparent, var(--accBdr) 20%, var(--accBdr) 80%, transparent);
+}
+.main-scroll{flex:1;overflow-y:auto;position:relative;}
+.main-inner{padding:36px 48px 48px;max-width:1000px;margin:0 auto;}
+
+/* ═══ SIDEBAR ═══ */
+.sb-logo{
+  padding:24px 24px 20px;
+  display:flex;align-items:center;gap:12px;
+  border-bottom:1px solid var(--bdr);
+  position:relative;
+}
+.sb-planet{
+  width:42px;height:42px;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 30%, #E4C66A 0%, #C99A5B 25%, #A87C3A 55%, #7A5528 85%);
+  box-shadow:
+    0 0 20px rgba(201,154,91,.25),
+    inset 0 -6px 10px rgba(70,40,10,.35),
+    inset 0 2px 4px rgba(255,240,200,.3);
+  position:relative;
+  flex-shrink:0;
+}
+.sb-planet::after{
+  content:'';position:absolute;top:-3px;left:-3px;right:-3px;bottom:-3px;
+  border-radius:50%;
+  background:radial-gradient(circle, transparent 52%, rgba(201,154,91,.2) 54%, transparent 58%);
+}
+.sb-brand{
+  font-family:'Fraunces',serif;
+  font-size:19px;font-weight:700;color:var(--acc3);
+  letter-spacing:-.4px;line-height:1.15;
+}
+.sb-brand span{
+  display:block;font-family:'Inter',var(--font-cn);
+  color:var(--t3);font-weight:500;font-size:11.5px;
+  margin-top:3px;letter-spacing:.02em;
+}
+
+.sb-nav{padding:18px 14px;flex:1;}
+.sb-nav-label{
+  font-size:10px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;
+  color:var(--t3);padding:0 12px 10px;
+}
+.sb-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;border-radius:10px;cursor:pointer;
+  transition:all .2s;margin-bottom:3px;
+  color:var(--t2);font-weight:500;font-size:14px;
+  position:relative;border:1px solid transparent;
+}
+.sb-item:hover{background:rgba(168,124,58,.05);color:var(--t1);}
+.sb-item.active{
+  background:var(--accBg);
+  border-color:var(--accBdr);
+  color:var(--acc3);
+  font-weight:600;
+}
+.sb-item.active::before{
+  content:'';position:absolute;left:-14px;top:50%;
+  width:3px;height:60%;transform:translateY(-50%);
+  background:var(--acc);border-radius:0 3px 3px 0;
+}
+.sb-item .si-icon{font-size:18px;width:22px;text-align:center;}
+.sb-item .si-badge{
+  position:absolute;right:12px;
+  background:var(--rose);color:white;
+  border-radius:10px;padding:1px 8px;
+  font-size:10px;font-weight:700;
+}
+
+.sb-stats{
+  padding:18px 22px;
+  border-top:1px solid var(--bdr);
+  background:rgba(237,230,217,.4);
+}
+.sb-stat{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 0;font-size:13px;color:var(--t2);
+}
+.sb-stat-val{
+  font-family:'Fraunces',serif;
+  font-weight:700;font-size:17px;letter-spacing:-.02em;
+}
+.sb-stat-val.gold{color:var(--acc3);}
+.sb-stat-val.fire{color:#B8681F;}
+.sb-stat-val.warn{color:var(--rose);}
+
+.sb-xp{margin-top:12px;}
+.sb-xp-bar{
+  height:6px;background:var(--bg4);
+  border-radius:10px;overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.06);
+}
+.sb-xp-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--acc3), var(--acc2));
+  border-radius:10px;
+  transition:width .6s;
+  box-shadow:0 0 8px rgba(201,154,91,.3);
+}
+.sb-xp-lbl{
+  font-size:11px;color:var(--t3);
+  margin-top:5px;font-weight:600;
+}
+
+/* ═══ MOBILE NAV ═══ */
+.mob-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:rgba(250,247,242,.97);backdrop-filter:blur(20px);
+  border-top:1px solid var(--bdr);height:60px;
+  box-shadow:0 -4px 20px rgba(85,75,55,.06);
+}
+.mob-nav .mn{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;border:none;background:none;
+  color:var(--t3);font-family:inherit;
+  font-size:10px;font-weight:600;cursor:pointer;position:relative;
+}
+.mob-nav .mn .mi{font-size:20px;}
+.mob-nav .mn.active{color:var(--acc3);font-weight:700;}
+.mob-nav .mn.active::after{
+  content:'';position:absolute;bottom:0;
+  width:28%;height:2.5px;background:var(--acc);
+  border-radius:2px 2px 0 0;
+}
+
+/* ═══ PAGES ═══ */
+.page{display:none;}
+.page.active{display:block;animation:pgIn .35s ease;}
+@keyframes pgIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ═══ COMMON ═══ */
+.sec-t{
+  font-family:'Fraunces',serif;
+  font-size:26px;font-weight:700;
+  color:var(--t1);
+  margin-bottom:18px;
+  display:flex;align-items:center;gap:10px;
+  letter-spacing:-.02em;
+}
+.sec-sub{font-size:13px;color:var(--t3);font-weight:500;}
+
+.pill{
+  border:none;border-radius:50px;
+  padding:12px 26px;
+  font-family:inherit;font-weight:600;font-size:14px;
+  cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:6px;
+  letter-spacing:.01em;
+}
+.pill:hover{transform:translateY(-1px);}
+.pill-acc{
+  background:linear-gradient(135deg, var(--acc), var(--acc3));
+  color:#FEFBF5;
+  box-shadow:0 4px 14px rgba(168,124,58,.28);
+}
+.pill-acc:hover{box-shadow:0 6px 20px rgba(168,124,58,.35);}
+.pill-ink{
+  background:var(--ink);color:white;
+  box-shadow:0 4px 12px rgba(31,74,62,.2);
+}
+.pill-ghost{
+  background:var(--bg2);
+  border:1px solid var(--bdr2);
+  color:var(--t2);
+}
+.pill-ghost:hover{border-color:var(--acc);color:var(--acc3);}
+
+/* ═══ HOME ═══ */
+.home-hero{
+  background:linear-gradient(135deg, #FFFEFB, var(--bg1));
+  border:1px solid var(--bdr);
+  border-radius:24px;padding:36px 36px 32px;
+  margin-bottom:28px;
+  display:flex;align-items:center;gap:28px;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow-md);
+}
+.home-hero::before{
+  content:'';position:absolute;top:-60px;right:-40px;
+  width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle, rgba(168,124,58,.12), transparent 65%);
+}
+.home-hero::after{
+  content:'';position:absolute;bottom:-30px;left:20%;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle, rgba(31,74,62,.07), transparent 70%);
+}
+.hh-planet{
+  width:84px;height:84px;border-radius:50%;
+  background:radial-gradient(circle at 30% 28%, #F0D887 0%, #C99A5B 30%, #A87C3A 55%, #6B4A20 90%);
+  box-shadow:
+    0 0 32px rgba(201,154,91,.25),
+    inset 0 -8px 14px rgba(70,40,10,.4),
+    inset 0 3px 6px rgba(255,240,200,.35);
+  flex-shrink:0;
+  position:relative;z-index:1;
+  animation:pFloat 4.5s ease-in-out infinite;
+}
+@keyframes pFloat{
+  0%,100%{transform:translateY(0) rotate(0deg)}
+  50%{transform:translateY(-6px) rotate(1deg)}
+}
+.hh-content{flex:1;position:relative;z-index:1;}
+.hh-name{
+  font-family:'Fraunces',serif;
+  font-size:32px;font-weight:700;
+  color:var(--t1);letter-spacing:-.02em;
+  line-height:1.15;
+}
+.hh-sub{
+  font-size:15px;color:var(--t2);
+  margin-top:6px;font-weight:400;
+}
+.hh-xp{
+  margin-top:16px;display:flex;align-items:center;gap:14px;
+}
+.hh-xp-bg{
+  flex:1;height:8px;background:var(--bg4);
+  border-radius:10px;overflow:hidden;max-width:280px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.05);
+}
+.hh-xp-fill{
+  height:100%;
+  background:linear-gradient(90deg, var(--acc3), var(--acc2));
+  border-radius:10px;
+  box-shadow:0 0 12px rgba(201,154,91,.4);
+}
+.hh-xp-lbl{
+  font-size:13px;font-weight:700;
+  color:var(--acc3);letter-spacing:.01em;
+}
+
+.home-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-bottom:28px;
+}
+.hg{
+  border-radius:18px;padding:24px 18px;
+  cursor:pointer;transition:all .3s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;
+  border:1px solid var(--bdr);
+  background:var(--bg2);
+  box-shadow:var(--shadow-sm);
+}
+.hg::before{
+  content:'';position:absolute;inset:0;
+  background:var(--hg-grad);
+  opacity:0;transition:opacity .3s;
+}
+.hg:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-lg);
+  border-color:var(--bdr2);
+}
+.hg:hover::before{opacity:1;}
+.hg > *{position:relative;z-index:1;}
+.hg-icon{
+  font-size:30px;
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--hg-icbg);
+  border:1px solid var(--hg-icbdr);
+}
+.hg-name{
+  font-family:'Fraunces',serif;
+  font-size:17px;font-weight:700;
+  color:var(--t1);letter-spacing:-.01em;
+}
+.hg-desc{
+  font-size:12.5px;color:var(--t3);
+  font-weight:500;
+}
+
+.review-banner{
+  background:linear-gradient(135deg, #F9F5ED, var(--inkBg));
+  border:1px solid var(--inkBdr);
+  border-radius:var(--r);
+  padding:22px 28px;margin-bottom:28px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow-sm);
+}
+.rb-left{display:flex;align-items:center;gap:16px;}
+.rb-n{
+  font-family:'Fraunces',serif;
+  font-size:44px;font-weight:800;
+  color:var(--ink);
+  line-height:1;letter-spacing:-.03em;
+}
+.rb-t{
+  font-size:15px;font-weight:600;
+  color:var(--ink);
+}
+.rb-s{
+  font-size:13px;color:var(--t2);
+  margin-top:2px;
+}
+
+.topics-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.tc{
+  border-radius:16px;padding:22px 16px;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:all .25s;
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  background:var(--bg2);
+  border:1px solid var(--bdr);
+  box-shadow:var(--shadow-sm);
+}
+.tc::before{
+  content:'';position:absolute;inset:0;
+  background:var(--tc-grad);opacity:.06;
+  transition:opacity .25s;
+}
+.tc:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--bdr2);
+}
+.tc:hover::before{opacity:.1;}
+.tc > *{position:relative;z-index:1;}
+.tc-emoji{
+  font-size:28px;
+  width:46px;height:46px;border-radius:12px;
+  background:var(--tc-icbg);
+  border:1px solid var(--tc-icbdr);
+  display:flex;align-items:center;justify-content:center;
+}
+.tc-name{
+  font-family:'Fraunces',serif;
+  font-size:16px;font-weight:700;
+  color:var(--t1);
+}
+.tc-cnt{
+  font-size:12px;color:var(--t3);
+  font-weight:500;
+}
+
+/* ═══ LEARN PAGE ═══ */
+.topic-sel{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:12px;padding:14px 18px;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  box-shadow:var(--shadow-sm);
+}
+.topic-sel-lbl{
+  font-size:12px;color:var(--t3);
+  font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.topic-sel select{
+  background:var(--bg1);
+  border:1px solid var(--bdr2);
+  color:var(--t1);padding:9px 14px;
+  border-radius:10px;
+  font-family:inherit;font-size:14px;font-weight:600;
+  cursor:pointer;outline:none;
+  appearance:none;-webkit-appearance:none;
+  padding-right:32px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238B8275' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+}
+.topic-sel select:focus{border-color:var(--acc);}
+
+.fn{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;gap:12px;
+}
+.fn-dots{
+  display:flex;gap:4px;flex-wrap:wrap;flex:1;
+  justify-content:center;max-height:24px;overflow:hidden;
+}
+.fn-d{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--bg4);transition:all .3s;flex-shrink:0;
+}
+.fn-d.active{
+  background:var(--acc);
+  transform:scale(1.35);
+  box-shadow:0 0 8px rgba(168,124,58,.4);
+}
+.fn-d.done{background:var(--sage);}
+.fn-a{
+  width:42px;height:42px;border-radius:11px;
+  border:1px solid var(--bdr2);background:var(--bg2);
+  color:var(--t2);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .2s;
+  box-shadow:var(--shadow-sm);
+}
+.fn-a:hover:not(:disabled){
+  border-color:var(--acc);color:var(--acc3);
+  background:var(--accBg);
+}
+.fn-a:disabled{opacity:.35;cursor:default;}
+.fn-counter{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:var(--t2);font-weight:600;
+  flex-shrink:0;
+  background:var(--bg2);
+  padding:6px 14px;border-radius:20px;
+  border:1px solid var(--bdr);
+}
+
+/* FLASHCARD */
+.fl-area{perspective:1400px;margin-bottom:20px;}
+.fl-card{
+  width:100%;min-height:400px;position:relative;cursor:pointer;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);
+  transform-style:preserve-3d;
+}
+.fl-card.flipped{transform:rotateY(180deg);}
+.fl-face{
+  position:absolute;inset:0;backface-visibility:hidden;
+  border-radius:22px;overflow:hidden;
+  border:1px solid var(--bdr);
+  box-shadow:var(--shadow-md);
+  background:var(--bg2);
+}
+.fl-front{display:flex;flex-direction:column;}
+.fl-back{
+  transform:rotateY(180deg);
+  padding:36px 26px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(145deg, #FFFEFB, var(--bg1));
+}
+.fl-img{
+  width:100%;height:210px;object-fit:cover;display:block;
+  background:var(--bg3);
+}
+.fl-body{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:28px 24px;text-align:center;
+  background:linear-gradient(to bottom, #FFFEFB, var(--bg2));
+}
+.fl-word{
+  font-family:'Fraunces',serif;
+  font-size:52px;font-weight:700;
+  color:var(--t1);
+  word-break:break-word;
+  letter-spacing:-.03em;
+  line-height:1.1;
+}
+.fl-ph{
+  font-family:'JetBrains Mono',monospace;
+  font-size:15px;color:var(--t3);
+  margin-top:8px;
+}
+.fl-play{
+  margin-top:16px;width:48px;height:48px;border-radius:50%;
+  border:1px solid var(--accBdr);background:var(--accBg);
+  color:var(--acc3);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.fl-play:hover{
+  background:var(--acc);color:white;
+  transform:scale(1.08);
+  box-shadow:0 4px 16px rgba(168,124,58,.3);
+}
+.fl-tap{
+  font-size:12px;color:var(--t3);
+  margin-top:14px;letter-spacing:.02em;
+}
+
+.fb-zh{
+  font-family:'Fraunces',serif;
+  font-size:38px;font-weight:700;
+  color:var(--acc3);
+  margin-bottom:10px;
+  letter-spacing:-.01em;
+}
+.fb-def{
+  font-size:15px;color:var(--t2);
+  text-align:center;line-height:1.7;
+  margin-bottom:18px;
+  font-style:italic;
+  max-width:360px;
+}
+.fb-ex{
+  background:var(--bg2);
+  border:1px solid var(--bdr);
+  border-left:3px solid var(--acc);
+  border-radius:12px;padding:16px 20px;width:100%;
+  box-shadow:var(--shadow-sm);
+}
+.fb-ex-en{
+  font-size:15px;color:var(--t1);
+  line-height:1.7;font-weight:500;
+}
+.fb-ex-en b{color:var(--acc3);font-weight:700;}
+.fb-ex-zh{
+  font-size:13px;color:var(--t2);
+  margin-top:4px;
+}
+.fb-src{
+  font-size:11px;color:var(--acc3);
+  font-weight:600;margin-top:6px;
+  letter-spacing:.04em;text-transform:uppercase;
+}
+
+.fb-simple{text-align:center;}
+.fb-simple-tag{
+  font-size:11px;color:var(--t3);
+  margin-top:18px;letter-spacing:.05em;
+  text-transform:uppercase;font-weight:600;
+}
+
+/* CONSTELLATION */
+.const{
+  position:relative;width:100%;height:280px;
+  margin-bottom:20px;border-radius:var(--r);
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at center, #FFFBF2 0%, #F6EFE0 70%, #EAE0CB 100%);
+  border:1px solid var(--accBdr);
+  box-shadow:var(--shadow-sm);
+}
+.c-s{position:absolute;border-radius:50%;}
+.c-s.ctr{
+  background:var(--acc);
+  box-shadow:
+    0 0 16px rgba(168,124,58,.5),
+    0 0 32px rgba(168,124,58,.2);
+}
+.c-s.orb{
+  background:var(--ink);
+  box-shadow:0 0 8px rgba(31,74,62,.5);
+  cursor:pointer;transition:all .3s;
+}
+.c-s.orb:hover{transform:scale(1.5)!important;}
+.c-s.dim{
+  background:rgba(168,124,58,.25);
+  animation:tw 3s ease-in-out infinite;
+}
+@keyframes tw{
+  0%,100%{opacity:.15}
+  50%{opacity:.55}
+}
+.c-ln{
+  position:absolute;height:1px;
+  background:linear-gradient(90deg, rgba(31,74,62,.15), rgba(168,124,58,.25));
+  transform-origin:left center;
+}
+.c-lb{
+  position:absolute;font-size:12px;font-weight:600;
+  color:var(--t2);text-align:center;pointer-events:none;
+  font-family:'Inter',var(--font-cn);
+}
+.c-lb.ctr-lb{
+  color:var(--acc3);
+  font-family:'Fraunces',serif;
+  font-size:17px;font-weight:700;
+  letter-spacing:-.01em;
+}
+.c-title{
+  position:absolute;top:14px;left:18px;
+  font-size:10px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--t3);
+}
+
+/* WORD TREE */
+.wt{
+  background:var(--bg2);
+  border:1px solid var(--bdr);
+  border-radius:var(--r);padding:22px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow-sm);
+}
+.wt-t{
+  font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--t3);
+  margin-bottom:16px;
+  display:flex;align-items:center;gap:10px;
+}
+.wt-t::after{
+  content:'';flex:1;height:1px;
+  background:linear-gradient(90deg, var(--bdr), transparent);
+}
+.tr-row{
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;flex-wrap:wrap;margin-bottom:16px;
+}
+.tr-seg{display:flex;flex-direction:column;align-items:center;}
+.ts-b{
+  font-family:'JetBrains Mono',monospace;
+  font-size:19px;font-weight:500;
+  padding:11px 17px;border-radius:10px;
+  border:1.5px solid;
+  transition:transform .2s;
+}
+.ts-b:hover{transform:translateY(-2px);}
+.ts-pre{
+  border-color:var(--plumBdr);
+  background:var(--plumBg);color:var(--plum);
+}
+.ts-rt{
+  border-color:var(--accBdr);
+  background:var(--accBg);color:var(--acc3);
+}
+.ts-suf{
+  border-color:var(--tealBdr);
+  background:var(--tealBg);color:var(--teal);
+}
+.ts-l{
+  font-size:10px;color:var(--t3);margin-top:5px;
+  font-weight:600;letter-spacing:.03em;
+}
+.tr-plus{
+  font-size:18px;color:var(--bdr2);
+  padding-bottom:20px;font-weight:300;
+}
+.wt-m{
+  font-size:14.5px;color:var(--t2);
+  line-height:1.8;
+  border-left:2px solid var(--accBdr);
+  padding-left:16px;
+}
+.wt-m b{color:var(--t1);font-weight:600;}
+.wt-m i{color:var(--acc3);font-style:italic;}
+
+/* HOOK */
+.hook{
+  background:linear-gradient(135deg, var(--plumBg), var(--accBg));
+  border:1px solid var(--plumBdr);
+  border-radius:var(--r);
+  padding:18px 20px;margin-bottom:16px;
+  display:flex;gap:14px;
+  box-shadow:var(--shadow-sm);
+}
+.hook-i{font-size:22px;flex-shrink:0;line-height:1.2;}
+.hook-t{
+  font-size:14.5px;color:var(--t1);
+  line-height:1.8;
+}
+.hook-t b{color:var(--plum);font-weight:700;}
+
+.rich-hint{
+  background:var(--bg2);
+  border:1px dashed var(--bdr2);
+  border-radius:var(--r);
+  padding:18px 20px;margin-bottom:16px;
+  font-size:13.5px;color:var(--t3);
+  text-align:center;font-style:italic;
+}
+
+/* MASTERY */
+.mast{
+  background:var(--bg2);
+  border:1px solid var(--bdr);
+  border-radius:var(--r);
+  padding:18px 22px;margin-bottom:16px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  box-shadow:var(--shadow-sm);
+}
+.mw{width:56px;height:56px;flex-shrink:0;position:relative;}
+.mw svg{transform:rotate(-90deg);}
+.whl-bg{fill:none;stroke:var(--bg4);stroke-width:5;}
+.whl-f{
+  fill:none;stroke-width:5;stroke-linecap:round;
+  transition:stroke-dashoffset 1s cubic-bezier(.34,1.56,.64,1);
+}
+.mw-p{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;
+  font-size:14px;font-weight:700;
+}
+.m-info{flex:1;min-width:110px;}
+.m-title{
+  font-size:14px;font-weight:600;color:var(--t1);
+}
+.m-sub{font-size:12px;color:var(--t3);margin-top:2px;}
+.m-btns{display:flex;gap:8px;}
+.mb{
+  padding:9px 15px;border-radius:9px;
+  border:1px solid;font-family:inherit;
+  font-weight:600;font-size:12.5px;cursor:pointer;
+  transition:all .2s;
+}
+.mb-n{border-color:var(--roseBdr);background:var(--roseBg);color:var(--rose);}
+.mb-f{border-color:var(--accBdr);background:var(--accBg);color:var(--acc3);}
+.mb-y{border-color:var(--sageBdr);background:var(--sageBg);color:var(--sage);}
+.mb:hover{filter:brightness(.95);transform:translateY(-1px);}
+
+/* QUIZ */
+.qm-r{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
+}
+.qm{
+  padding:10px 18px;border-radius:10px;
+  border:1px solid var(--bdr2);background:var(--bg2);
+  color:var(--t2);font-size:13.5px;font-weight:600;
+  cursor:pointer;font-family:inherit;
+  transition:all .2s;
+}
+.qm:hover{border-color:var(--acc);color:var(--acc3);}
+.qm.active{
+  border-color:var(--acc);
+  color:var(--acc3);
+  background:var(--accBg);
+  box-shadow:var(--shadow-sm);
+}
+
+.qp{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:var(--r);padding:26px;display:none;
+  box-shadow:var(--shadow-sm);
+}
+.qp.show{display:block;animation:qFa .3s;}
+@keyframes qFa{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.qp-l{
+  font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:12px;
+}
+.qp-q{
+  font-family:'Fraunces',serif;
+  font-size:19px;font-weight:500;color:var(--t1);
+  margin-bottom:18px;line-height:1.5;
+  letter-spacing:-.01em;
+}
+.qp-q b{color:var(--acc3);font-weight:700;}
+
+.mc-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.mc-b{
+  padding:15px;border-radius:12px;
+  border:1px solid var(--bdr2);background:var(--bg1);
+  color:var(--t1);font-family:inherit;
+  font-size:15px;font-weight:500;
+  cursor:pointer;text-align:left;
+  transition:all .2s;
+}
+.mc-b:hover:not(:disabled){
+  border-color:var(--acc);
+  background:var(--accBg);
+  transform:translateX(2px);
+}
+.mc-b.correct{
+  border-color:var(--sage)!important;
+  background:var(--sageBg)!important;
+  color:var(--sage)!important;
+  font-weight:600;
+}
+.mc-b.wrong{
+  border-color:var(--rose)!important;
+  background:var(--roseBg)!important;
+  color:var(--rose)!important;
+}
+
+.sp-in{
+  width:100%;padding:13px 18px;
+  border-radius:12px;border:1px solid var(--bdr2);
+  background:var(--bg1);color:var(--t1);
+  font-family:'JetBrains Mono',monospace;
+  font-size:17px;outline:none;margin-bottom:12px;
+  transition:all .2s;
+}
+.sp-in:focus{
+  border-color:var(--acc);
+  background:var(--bg2);
+  box-shadow:0 0 0 3px rgba(168,124,58,.1);
+}
+.sp-in.correct{border-color:var(--sage);background:var(--sageBg);}
+.sp-in.wrong{border-color:var(--rose);background:var(--roseBg);}
+
+.qp-fb{
+  margin-top:14px;padding:14px;border-radius:12px;
+  font-size:14px;font-weight:600;display:none;
+}
+.qp-fb.show{display:block;}
+.qp-fb.ok{
+  background:var(--sageBg);
+  border:1px solid var(--sageBdr);
+  color:var(--sage);
+}
+.qp-fb.err{
+  background:var(--roseBg);
+  border:1px solid var(--roseBdr);
+  color:var(--rose);
+}
+
+/* ═══ GAMES ═══ */
+.match-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:18px;
+}
+.match-card{
+  padding:20px 12px;border-radius:14px;
+  border:2px solid var(--bdr2);background:var(--bg2);
+  text-align:center;cursor:pointer;
+  font-size:16px;font-weight:600;color:var(--t1);
+  min-height:60px;display:flex;align-items:center;
+  justify-content:center;transition:all .2s;
+  box-shadow:var(--shadow-sm);
+}
+.match-card:hover{
+  border-color:var(--acc);
+  background:var(--accBg);
+  transform:translateY(-2px);
+}
+.match-card.selected{
+  border-color:var(--acc);
+  background:var(--accBg);
+  color:var(--acc3);
+  transform:scale(1.04);
+  box-shadow:0 4px 20px rgba(168,124,58,.2);
+}
+.match-card.matched{
+  border-color:var(--sage);
+  background:var(--sageBg);
+  color:var(--sage);
+  pointer-events:none;opacity:.7;
+}
+.match-card.wrong-flash{
+  border-color:var(--rose);
+  background:var(--roseBg);
+  animation:shake .3s;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+
+.scr-hint{
+  text-align:center;font-size:16px;
+  color:var(--t2);margin-bottom:18px;
+  font-family:'Fraunces',serif;
+}
+.scr-answer{
+  display:flex;gap:6px;justify-content:center;
+  min-height:62px;margin-bottom:18px;padding:12px;
+  background:var(--bg1);border-radius:14px;
+  border:1px solid var(--bdr);flex-wrap:wrap;
+}
+.scr-a{
+  width:46px;height:52px;border-radius:10px;
+  border:2px solid var(--acc);background:var(--accBg);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:22px;font-weight:700;color:var(--acc3);
+  cursor:pointer;
+}
+.scr-slot{
+  width:46px;height:52px;border-radius:10px;
+  border:2px dashed var(--bdr2);
+}
+.scr-letters{
+  display:flex;gap:8px;justify-content:center;
+  flex-wrap:wrap;margin-bottom:18px;
+}
+.scr-l{
+  width:48px;height:54px;border-radius:11px;
+  border:2px solid var(--bdr2);background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:22px;font-weight:600;color:var(--t1);
+  cursor:pointer;user-select:none;
+  transition:all .15s;
+  box-shadow:var(--shadow-sm);
+}
+.scr-l:hover{
+  border-color:var(--acc);
+  background:var(--accBg);
+  color:var(--acc3);
+  transform:translateY(-3px);
+}
+.scr-l.used{opacity:.2;pointer-events:none;transform:scale(.85);}
+
+.timer-bar{
+  display:flex;align-items:center;gap:14px;margin-bottom:20px;
+}
+.timer-bg{
+  flex:1;height:10px;background:var(--bg4);
+  border-radius:10px;overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.05);
+}
+.timer-fill{
+  height:100%;border-radius:10px;
+  transition:width .1s linear;
+}
+.timer-txt{
+  font-family:'JetBrains Mono',monospace;
+  font-size:22px;font-weight:700;color:var(--rose);
+  min-width:48px;text-align:right;
+}
+.timer-score{
+  font-family:'Fraunces',serif;
+  font-size:17px;font-weight:700;color:var(--acc3);
+}
+.timer-q{
+  font-family:'Fraunces',serif;
+  font-size:22px;font-weight:600;
+  color:var(--t1);text-align:center;margin-bottom:18px;
+  letter-spacing:-.01em;
+}
+.timer-q b{color:var(--acc3);}
+
+/* WRONG BOOK */
+.wb-item{
+  background:var(--bg2);
+  border:1px solid var(--bdr);
+  border-radius:14px;
+  padding:16px 20px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:var(--shadow-sm);
+  transition:all .2s;
+}
+.wb-item:hover{
+  border-color:var(--acc);
+  transform:translateX(4px);
+}
+.wb-word{
+  font-family:'Fraunces',serif;
+  font-size:22px;font-weight:700;
+  color:var(--t1);letter-spacing:-.01em;
+}
+.wb-zh{font-size:14px;color:var(--t2);margin-top:2px;}
+.wb-count{
+  font-size:12px;font-weight:700;
+  color:var(--rose);background:var(--roseBg);
+  border:1px solid var(--roseBdr);
+  border-radius:20px;padding:4px 12px;
+}
+.wb-empty{
+  text-align:center;padding:60px 20px;
+  color:var(--t3);font-size:16px;font-style:italic;
+}
+
+/* MODAL */
+.modal-bg{
+  position:fixed;inset:0;
+  background:rgba(31,42,37,.35);
+  display:none;align-items:center;justify-content:center;
+  z-index:200;backdrop-filter:blur(6px);
+}
+.modal-bg.show{display:flex;animation:mBg .3s;}
+@keyframes mBg{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--bg2);
+  border:1px solid var(--bdr2);
+  border-radius:24px;
+  padding:40px 34px;text-align:center;
+  max-width:360px;width:90%;
+  box-shadow:0 30px 60px rgba(31,42,37,.2);
+  animation:mIn .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes mIn{
+  from{transform:scale(.85);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+.m-emoji{font-size:64px;display:block;margin-bottom:12px;}
+.m-title{
+  font-family:'Fraunces',serif;
+  font-size:30px;font-weight:700;
+  color:var(--t1);margin-bottom:8px;
+  letter-spacing:-.02em;
+}
+.m-sub{
+  font-size:15px;color:var(--t2);margin-bottom:10px;
+}
+.m-score{
+  font-family:'Fraunces',serif;
+  font-size:26px;color:var(--acc3);
+  font-weight:700;margin-bottom:22px;
+}
+
+/* PROFILE */
+.prof{
+  background:linear-gradient(135deg, var(--bg2), var(--bg1));
+  border:1px solid var(--bdr);
+  border-radius:22px;padding:28px;margin-bottom:24px;
+  box-shadow:var(--shadow-md);
+  position:relative;overflow:hidden;
+}
+.prof::before{
+  content:'';position:absolute;top:-40px;right:-30px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle, rgba(168,124,58,.1), transparent 70%);
+}
+.prof-row{
+  display:flex;align-items:center;gap:18px;margin-bottom:18px;
+  position:relative;z-index:1;
+}
+.prof-av{
+  width:70px;height:70px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #E4C66A, #A87C3A 60%, #6B4A20);
+  display:flex;align-items:center;justify-content:center;
+  font-size:34px;
+  border:3px solid var(--bg2);
+  flex-shrink:0;
+  box-shadow:
+    0 0 20px rgba(168,124,58,.2),
+    0 4px 12px rgba(85,75,55,.1);
+}
+.prof-nm{
+  font-family:'Fraunces',serif;
+  font-size:24px;font-weight:700;color:var(--t1);
+  letter-spacing:-.02em;
+}
+.prof-lv{
+  font-size:14px;color:var(--t2);
+  margin-top:2px;font-weight:500;
+}
+.prof-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  position:relative;z-index:1;
+}
+.ps{
+  background:var(--bg2);border-radius:14px;
+  padding:16px 10px;text-align:center;
+  border:1px solid var(--bdr);
+  box-shadow:var(--shadow-sm);
+}
+.ps-v{
+  font-family:'Fraunces',serif;
+  font-size:26px;font-weight:700;color:var(--acc3);
+  letter-spacing:-.02em;line-height:1;
+}
+.ps-k{
+  font-size:11px;color:var(--t3);
+  font-weight:600;margin-top:4px;
+  letter-spacing:.04em;
+}
+
+.cal{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:5px;margin-bottom:22px;
+}
+.cal-d{
+  aspect-ratio:1;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--t3);
+  background:var(--bg3);
+}
+.cal-d.done{
+  background:var(--sage);color:white;
+  box-shadow:0 2px 6px rgba(122,138,94,.3);
+}
+.cal-d.today{
+  background:var(--acc);color:white;
+  box-shadow:0 2px 10px rgba(168,124,58,.4);
+  transform:scale(1.05);
+}
+
+.toast{
+  position:fixed;bottom:28px;left:50%;
+  transform:translateX(-50%) translateY(14px);
+  background:var(--t1);color:var(--bg2);
+  border-radius:14px;padding:12px 22px;
+  font-size:14px;font-weight:600;
+  box-shadow:0 12px 40px rgba(31,42,37,.25);
+  opacity:0;transition:all .35s;
+  pointer-events:none;z-index:999;
+}
+.toast.show{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .mob-nav{display:flex;}
+  .main-inner{padding:18px 16px 76px;}
+  .fl-word{font-size:38px;}
+  .home-grid,.topics-grid{grid-template-columns:repeat(2,1fr);}
+  .match-grid{grid-template-columns:repeat(2,1fr);}
+  .hh-name{font-size:24px;}
+  .sec-t{font-size:22px;}
+  .mc-g{grid-template-columns:1fr;}
+  .const{height:230px;}
+  .toast{bottom:74px;}
+  .home-hero{padding:24px 22px;gap:18px;}
+  .hh-planet{width:64px;height:64px;}
+  .rb-n{font-size:36px;}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+<aside class="sidebar">
+  <div class="sb-logo">
+    <div class="sb-planet"></div>
+    <div class="sb-brand">
+      KET词汇星球
+      <span>1213 高频词 · 高效备考</span>
+    </div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-nav-label">学习中心</div>
+    <div class="sb-item active" onclick="go('pgHome')"><span class="si-icon">🪐</span>学习首页</div>
+    <div class="sb-item" onclick="go('pgLearn')"><span class="si-icon">📖</span>闪卡学习</div>
+
+    <div class="sb-nav-label" style="margin-top:16px">趣味练习</div>
+    <div class="sb-item" onclick="go('pgGames');initMatch()"><span class="si-icon">🔗</span>单词连连看</div>
+    <div class="sb-item" onclick="go('pgGames');initScramble()"><span class="si-icon">🧩</span>拼图拼词</div>
+    <div class="sb-item" onclick="go('pgGames');initTimer()"><span class="si-icon">⏱</span>限时挑战</div>
+
+    <div class="sb-nav-label" style="margin-top:16px">我的</div>
+    <div class="sb-item" onclick="go('pgWrong')"><span class="si-icon">📕</span>错词本<span class="si-badge" id="wbBadge2" style="display:none">0</span></div>
+    <div class="sb-item" onclick="go('pgProfile')"><span class="si-icon">🏆</span>成就日历</div>
+  </nav>
+
+  <div class="sb-stats">
+    <div class="sb-stat"><span>⭐ 经验值</span><span class="sb-stat-val gold" id="sbXP">0</span></div>
+    <div class="sb-stat"><span>🔥 连续天数</span><span class="sb-stat-val fire">7天</span></div>
+    <div class="sb-stat"><span>📅 距考试</span><span class="sb-stat-val warn">42天</span></div>
+    <div class="sb-xp">
+      <div class="sb-xp-bar"><div class="sb-xp-fill" id="sbXpFill" style="width:0%"></div></div>
+      <div class="sb-xp-lbl" id="sbXpLbl">Lv.1 · 0 / 500 XP</div>
+    </div>
+  </div>
+</aside>
+
+<div class="main-scroll">
+<div class="main-inner">
+
+<!-- ═══ HOME ═══ -->
+<div class="page active" id="pgHome">
+  <div class="home-hero">
+    <div class="hh-planet"></div>
+    <div class="hh-content">
+      <div class="hh-name">欢迎回来,探索者</div>
+      <div class="hh-sub">今天继续你的词汇星球之旅 · 已录入 40 个核心词</div>
+      <div class="hh-xp">
+        <div class="hh-xp-bg"><div class="hh-xp-fill" id="hhFill" style="width:0%"></div></div>
+        <span class="hh-xp-lbl" id="hhLbl">Lv.1 · 0 XP</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-grid">
+    <div class="hg" style="--hg-grad:linear-gradient(135deg,rgba(168,124,58,.06),transparent);--hg-icbg:var(--accBg);--hg-icbdr:var(--accBdr)" onclick="go('pgLearn')">
+      <div class="hg-icon">📖</div>
+      <div class="hg-name">闪卡学习</div>
+      <div class="hg-desc">词根 · 记忆 · 练习</div>
+    </div>
+    <div class="hg" style="--hg-grad:linear-gradient(135deg,rgba(122,69,112,.05),transparent);--hg-icbg:var(--plumBg);--hg-icbdr:var(--plumBdr)" onclick="go('pgGames');initMatch()">
+      <div class="hg-icon">🔗</div>
+      <div class="hg-name">连连看</div>
+      <div class="hg-desc">英中配对</div>
+    </div>
+    <div class="hg" style="--hg-grad:linear-gradient(135deg,rgba(168,124,58,.05),transparent);--hg-icbg:var(--accBg);--hg-icbdr:var(--accBdr)" onclick="go('pgGames');initScramble()">
+      <div class="hg-icon">🧩</div>
+      <div class="hg-name">拼图拼词</div>
+      <div class="hg-desc">字母重组</div>
+    </div>
+    <div class="hg" style="--hg-grad:linear-gradient(135deg,rgba(184,68,74,.05),transparent);--hg-icbg:var(--roseBg);--hg-icbdr:var(--roseBdr)" onclick="go('pgGames');initTimer()">
+      <div class="hg-icon">⏱</div>
+      <div class="hg-name">限时挑战</div>
+      <div class="hg-desc">60 秒速答</div>
+    </div>
+    <div class="hg" style="--hg-grad:linear-gradient(135deg,rgba(62,122,106,.05),transparent);--hg-icbg:var(--tealBg);--hg-icbdr:var(--tealBdr)" onclick="go('pgWrong')">
+      <div class="hg-icon">📕</div>
+      <div class="hg-name">错词本</div>
+      <div class="hg-desc">重点攻克</div>
+    </div>
+    <div class="hg" style="--hg-grad:linear-gradient(135deg,rgba(122,138,94,.06),transparent);--hg-icbg:var(--sageBg);--hg-icbdr:var(--sageBdr)" onclick="go('pgProfile')">
+      <div class="hg-icon">🏆</div>
+      <div class="hg-name">我的成就</div>
+      <div class="hg-desc">进度 · 日历</div>
+    </div>
+  </div>
+
+  <div class="review-banner">
+    <div class="rb-left">
+      <span class="rb-n">8</span>
+      <div>
+        <div class="rb-t">个词待复习</div>
+        <div class="rb-s">遗忘预警 · 约 3 分钟</div>
+      </div>
+    </div>
+    <button class="pill pill-ink" onclick="go('pgLearn')">开始复习 →</button>
+  </div>
+
+  <div class="sec-t">📦 话题词包</div>
+  <div class="topics-grid" id="tGrid"></div>
+</div>
+
+<!-- ═══ LEARN ═══ -->
+<div class="page" id="pgLearn">
+  <div class="topic-sel">
+    <span class="topic-sel-lbl">当前话题</span>
+    <select id="topicSel" onchange="switchTopic(this.value)"></select>
+  </div>
+  <div class="fn">
+    <button class="fn-a" id="prevW" onclick="navW(-1)">←</button>
+    <span class="fn-counter" id="fnCnt">1 / 1</span>
+    <button class="fn-a" id="nextW" onclick="navW(1)">→</button>
+  </div>
+  <div class="fl-area">
+    <div class="fl-card" id="fc" onclick="flip()">
+      <div class="fl-face fl-front">
+        <img class="fl-img" id="fImg" src="" loading="lazy" alt="">
+        <div class="fl-body">
+          <div class="fl-word" id="fW"></div>
+          <div class="fl-ph" id="fPh"></div>
+          <button class="fl-play" onclick="event.stopPropagation();spk()">▶</button>
+          <div class="fl-tap">↻ 点击翻转查看释义</div>
+        </div>
+      </div>
+      <div class="fl-face fl-back" id="flBack"></div>
+    </div>
+  </div>
+  <div id="richArea"></div>
+  <div class="mast">
+    <div class="mw">
+      <svg width="56" height="56" viewBox="0 0 56 56">
+        <circle class="whl-bg" cx="28" cy="28" r="23"/>
+        <circle class="whl-f" id="wF" cx="28" cy="28" r="23" stroke="#A87C3A" stroke-dasharray="144.5" stroke-dashoffset="144.5"/>
+      </svg>
+      <div class="mw-p" id="mP">0%</div>
+    </div>
+    <div class="m-info">
+      <div class="m-title">掌握程度</div>
+      <div class="m-sub" id="mSch">⏰ 明天复习</div>
+    </div>
+    <div class="m-btns">
+      <button class="mb mb-n" onclick="rate(0)">不认识</button>
+      <button class="mb mb-f" onclick="rate(1)">模糊</button>
+      <button class="mb mb-y" onclick="rate(2)">熟悉</button>
+    </div>
+  </div>
+  <div class="qm-r">
+    <button class="qm" onclick="loadQ('mc',this)">🔘 选择题</button>
+    <button class="qm" onclick="loadQ('spell',this)">🔤 听写</button>
+  </div>
+  <div class="qp" id="qP">
+    <div class="qp-l" id="qL"></div>
+    <div class="qp-q" id="qQ"></div>
+    <div id="qB"></div>
+    <div class="qp-fb" id="qFb"></div>
+    <button class="pill pill-ghost" style="display:none;margin-top:12px" id="qNxt" onclick="navW(1)">下一词 →</button>
+  </div>
+</div>
+
+<div class="page" id="pgGames"><div id="gameArea"></div></div>
+
+<div class="page" id="pgWrong">
+  <div class="sec-t">📕 错词本</div>
+  <div id="wbList"></div>
+</div>
+
+<div class="page" id="pgProfile">
+  <div class="prof">
+    <div class="prof-row">
+      <div class="prof-av">🧑‍🚀</div>
+      <div>
+        <div class="prof-nm">星球探索者</div>
+        <div class="prof-lv" id="profLv">Level 1 · 词汇新星</div>
+      </div>
+    </div>
+    <div class="prof-stats">
+      <div class="ps"><div class="ps-v" id="sW">0</div><div class="ps-k">已学单词</div></div>
+      <div class="ps"><div class="ps-v">7</div><div class="ps-k">连续天数</div></div>
+      <div class="ps"><div class="ps-v" id="sX">0</div><div class="ps-k">总 XP</div></div>
+    </div>
+  </div>
+  <div class="sec-t" style="font-size:20px">📅 学习日历</div>
+  <div class="cal" id="calG"></div>
+</div>
+
+</div></div>
+</div>
+
+<nav class="mob-nav">
+  <button class="mn active" onclick="go('pgHome')"><span class="mi">🪐</span>首页</button>
+  <button class="mn" onclick="go('pgLearn')"><span class="mi">📖</span>学习</button>
+  <button class="mn" onclick="go('pgGames');initMatch()"><span class="mi">🎮</span>游戏</button>
+  <button class="mn" onclick="go('pgWrong')"><span class="mi">📕</span>错词</button>
+  <button class="mn" onclick="go('pgProfile')"><span class="mi">🏆</span>我的</button>
+</nav>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <span class="m-emoji" id="mEmoji">🎉</span>
+    <div class="m-title" id="mTitle"></div>
+    <div class="m-sub" id="mSub"></div>
+    <div class="m-score" id="mScore"></div>
+    <button class="pill pill-acc" onclick="closeModal()">继续探索 →</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ═══ 40 CORE WORDS WITH FULL RICH CONTENT ═══ */
+const TOPICS_DATA = {
+  "food": {
+    "name":"饮食 & 餐厅","emoji":"🍽️",
+    "color":"linear-gradient(135deg,#A87C3A,#7A5528)",
+    "words":[
+      {"en":"restaurant","zh":"餐厅","ph":"/ˈres.tə.rɒnt/","img":"photo-1517248135467-4c7edcad34c4","m":0,"hasRich":true,
+       "def":"a place where meals are prepared and served",
+       "ex":"Let's go to the <b>restaurant</b> for dinner.","exZh":"我们去餐厅吃晚餐吧。","exSrc":"KET 2022 Reading",
+       "roots":[{"s":"re-","t":"prefix","l":"恢复"},{"s":"staur","t":"root","l":"站立"},{"s":"-ant","t":"suffix","l":"名词"}],
+       "rm":"<b>re-</b>(恢复)+ <b>staur</b> 拉丁语<i>『站立/体力』</i>+ <b>-ant</b>(名词)→ 让人恢复体力的地方",
+       "hk":"<b>rest</b>(休息)+ aurant → 餐厅就是『<b>休息吃饭</b>』的地方!",
+       "fam":["breakfast","dinner","lunch","meal","menu","cook"]},
+      {"en":"breakfast","zh":"早餐","ph":"/ˈbrek.fəst/","img":"photo-1533089860892-a7c6f0a88666","m":0,"hasRich":true,
+       "def":"the first meal of the day",
+       "ex":"I always have <b>breakfast</b> at 7 o'clock.","exZh":"我总是7点吃早餐。","exSrc":"KET 2022 Listening",
+       "roots":[{"s":"break","t":"root","l":"打破"},{"s":"fast","t":"root","l":"禁食"}],
+       "rm":"<b>break</b>(打破)+ <b>fast</b>(禁食)→ 打破一晚上的禁食 → 早餐",
+       "hk":"早上起来『<b>打破禁食</b>』就是吃早餐!",
+       "fam":["lunch","dinner","supper","meal","eat"]},
+      {"en":"dinner","zh":"晚餐","ph":"/ˈdɪn.ər/","img":"photo-1414235077428-338989a2e8c0","m":0,"hasRich":true,
+       "def":"the main meal of the day",
+       "ex":"We have <b>dinner</b> at 7pm.","exZh":"我们7点吃晚餐。","exSrc":"KET 2022",
+       "roots":[{"s":"din-","t":"root","l":"禁食"},{"s":"-ner","t":"suffix","l":"名词"}],
+       "rm":"源自古法语 <i>disner</i>(打破禁食),和 breakfast 同源!古代一天只吃一顿正餐。",
+       "hk":"<b>din</b> 谐音『顶』,晚餐要顶饱肚子!",
+       "fam":["lunch","breakfast","supper","meal","eat"]},
+      {"en":"chicken","zh":"鸡肉","ph":"/ˈtʃɪk.ɪn/","img":"photo-1587593810167-a84920ea0781","m":0,"hasRich":true,
+       "def":"a bird kept for eggs and meat",
+       "ex":"I'd like some <b>chicken</b> and rice.","exZh":"请给我点鸡肉和米饭。","exSrc":"KET 2023 Listening",
+       "roots":[{"s":"chick","t":"root","l":"小鸡"},{"s":"-en","t":"suffix","l":"后缀"}],
+       "rm":"<b>chick</b>(小鸡)+ <b>-en</b>(古英语表小动物)→ chicken",
+       "hk":"<b>chick</b>(小鸡)长大加 <b>-en</b> 变大鸡!",
+       "fam":["cook","meat","egg","fry","grill","roast"]},
+      {"en":"vegetable","zh":"蔬菜","ph":"/ˈvedʒ.tə.bəl/","img":"photo-1540420773420-3366772f4999","m":0,"hasRich":true,
+       "def":"a plant used as food",
+       "ex":"You should eat more <b>vegetables</b>.","exZh":"你应该多吃蔬菜。","exSrc":"KET 2021 Reading",
+       "roots":[{"s":"veget-","t":"root","l":"生长"},{"s":"-able","t":"suffix","l":"可以"}],
+       "rm":"<b>veget-</b> 拉丁语<i>『生长、有活力』</i>+ <b>-able</b>(可以)→ 可以生长的植物",
+       "hk":"<b>vege</b>(我去)+ <b>table</b>(桌子)→ 『我去!桌上全是蔬菜!』",
+       "fam":["carrot","potato","tomato","onion","salad","fruit"]},
+      {"en":"sandwich","zh":"三明治","ph":"/ˈsæn.wɪdʒ/","img":"photo-1528735602780-2552fd46c7af","m":0,"hasRich":true,
+       "def":"two slices of bread with food between",
+       "ex":"She made a cheese <b>sandwich</b>.","exZh":"她做了个奶酪三明治。","exSrc":"KET 2022",
+       "roots":[{"s":"Sandwich","t":"root","l":"人名"}],
+       "rm":"来自英国三明治伯爵,他打牌不想停就让人把肉夹面包里吃",
+       "hk":"三明治伯爵(<b>Sand</b>wich)太爱打牌,发明了『夹着吃』!",
+       "fam":["bread","cheese","butter","snack","meal"]},
+      {"en":"chocolate","zh":"巧克力","ph":"/ˈtʃɒk.lət/","img":"photo-1481391319762-47dff72954d9","m":0,"hasRich":true,
+       "def":"sweet brown food from cacao",
+       "ex":"Would you like some <b>chocolate</b> cake?","exZh":"你想来点巧克力蛋糕吗?","exSrc":"KET 2023",
+       "roots":[{"s":"chocol-","t":"root","l":"阿兹特克"},{"s":"-ate","t":"suffix","l":"后缀"}],
+       "rm":"源自阿兹特克语 <i>xocolatl</i>(苦水),古代巧克力是一种苦味饮料。",
+       "hk":"<b>巧克</b>力 = <b>chocol</b>ate,中文就是音译!",
+       "fam":["cake","sweet","sugar","biscuit"]},
+      {"en":"supermarket","zh":"超市","ph":"/ˈsuː.pə.mɑː.kɪt/","img":"photo-1604719312566-8912e9227c6a","m":0,"hasRich":true,
+       "def":"a large shop selling food",
+       "ex":"We buy food at the <b>supermarket</b>.","exZh":"我们在超市买食物。","exSrc":"KET 2021",
+       "roots":[{"s":"super-","t":"prefix","l":"超级"},{"s":"market","t":"root","l":"市场"}],
+       "rm":"<b>super-</b>(超级)+ <b>market</b>(市场)→ 超级市场",
+       "hk":"<b>super</b>(超级)+ <b>market</b>(市场)= 超市!",
+       "fam":["shop","store","buy","sell","customer"]},
+      {"en":"delicious","zh":"美味的","ph":"/dɪˈlɪʃ.əs/","img":"photo-1565299624946-b28f40a0ae38","m":0,"hasRich":true,
+       "def":"having a very pleasant taste",
+       "ex":"This pizza is really <b>delicious</b>!","exZh":"这披萨真美味!","exSrc":"KET 2023",
+       "roots":[{"s":"de-","t":"prefix","l":"完全"},{"s":"lic","t":"root","l":"引诱"},{"s":"-ious","t":"suffix","l":"形容词"}],
+       "rm":"<b>de-</b>(完全)+ <b>lic</b>(拉丁语『引诱』)+ <b>-ious</b>(形容词)→ 完全被味道引诱",
+       "hk":"<b>de-li-ci-ous</b> → 『嗲~里~吃~了死』→ 好吃到不行!",
+       "fam":["taste","cook","fresh","favourite"]},
+      {"en":"hungry","zh":"饿的","ph":"/ˈhʌŋ.ɡri/","img":"photo-1504674900247-0877df9cc836","m":0,"hasRich":true,
+       "def":"needing or wanting food",
+       "ex":"I'm really <b>hungry</b>!","exZh":"我真饿了!","exSrc":"KET 2022",
+       "roots":[{"s":"hung-","t":"root","l":"饥饿"},{"s":"-ry","t":"suffix","l":"形容词"}],
+       "rm":"源自古英语 <i>hungrig</i>,词根同 hunger(饥饿)",
+       "hk":"<b>hung-ry</b> 谐音『哄锐』,饿得吼声又哄又锐!",
+       "fam":["eat","food","meal","thirsty"]}
+    ]
+  },
+  "travel": {
+    "name":"旅行 & 交通","emoji":"✈️",
+    "color":"linear-gradient(135deg,#3E7A6A,#1F4A3E)",
+    "words":[
+      {"en":"airport","zh":"机场","ph":"/ˈeə.pɔːt/","img":"photo-1436491865332-7a61a109db05","m":0,"hasRich":true,
+       "def":"a place where planes take off and land",
+       "ex":"We arrived at the <b>airport</b> early.","exZh":"我们提早到了机场。","exSrc":"KET 2022",
+       "roots":[{"s":"air","t":"root","l":"空气"},{"s":"port","t":"root","l":"港口"}],
+       "rm":"<b>air</b>(天空)+ <b>port</b>(港口)→ 天空的港口",
+       "hk":"<b>air</b>(天空)+ <b>port</b>(港口)→ 『<b>天空港口</b>』!",
+       "fam":["aeroplane","flight","passport","luggage","ticket"]},
+      {"en":"bicycle","zh":"自行车","ph":"/ˈbaɪ.sɪ.kəl/","img":"photo-1485965120184-e220f721d03e","m":0,"hasRich":true,
+       "def":"a vehicle with two wheels",
+       "ex":"She rides her <b>bicycle</b> to school.","exZh":"她骑自行车上学。","exSrc":"KET 2023",
+       "roots":[{"s":"bi-","t":"prefix","l":"两个"},{"s":"cycle","t":"root","l":"轮/圈"}],
+       "rm":"<b>bi-</b>(两个)+ <b>cycle</b>(轮/圈)→ 两个轮子",
+       "hk":"<b>bi</b>(两)+ <b>cycle</b>(轮)→ 两轮车!tri-cycle = 三轮车",
+       "fam":["bike","ride","wheel","drive","bus"]},
+      {"en":"passport","zh":"护照","ph":"/ˈpɑːs.pɔːt/","img":"photo-1553531384-cc64ac80f931","m":0,"hasRich":true,
+       "def":"an official travel document",
+       "ex":"Don't forget your <b>passport</b>!","exZh":"别忘了带护照!","exSrc":"KET 2022",
+       "roots":[{"s":"pass","t":"root","l":"通过"},{"s":"port","t":"root","l":"港口"}],
+       "rm":"<b>pass</b>(通过)+ <b>port</b>(港口)→ 通过港口的通行证",
+       "hk":"<b>pass</b>(通过)+ <b>port</b>(口岸)→ 过关证件 = 护照!",
+       "fam":["airport","travel","flight","ticket","visa"]},
+      {"en":"transport","zh":"交通工具","ph":"/ˈtræn.spɔːt/","img":"photo-1474487548417-781cb71495f3","m":0,"hasRich":true,
+       "def":"moving people or things",
+       "ex":"Public <b>transport</b> is cheap here.","exZh":"这里公共交通便宜。","exSrc":"KET 2023",
+       "roots":[{"s":"trans-","t":"prefix","l":"横越"},{"s":"port","t":"root","l":"运送"}],
+       "rm":"<b>trans-</b>(横过)+ <b>port</b>(拉丁语『搬运』)→ 从此到彼运输",
+       "hk":"<b>trans</b>(横越)+ <b>port</b>(搬运)→ 运输!",
+       "fam":["bus","car","train","travel","vehicle"]},
+      {"en":"telephone","zh":"电话","ph":"/ˈtel.ɪ.fəʊn/","img":"photo-1511707171634-5f897ff02aa9","m":0,"hasRich":true,
+       "def":"a device for talking to someone far away",
+       "ex":"She answered the <b>telephone</b>.","exZh":"她接了电话。","exSrc":"KET 2021",
+       "roots":[{"s":"tele-","t":"prefix","l":"远"},{"s":"phone","t":"root","l":"声音"}],
+       "rm":"<b>tele-</b>(希腊语『远』)+ <b>phone</b>(希腊语『声音』)→ 远方传声",
+       "hk":"<b>tele</b>(远)+ <b>phone</b>(声音)→ 远距离传声 = 电话!",
+       "fam":["phone","mobile","call","message","ring"]},
+      {"en":"television","zh":"电视","ph":"/ˈtel.ɪ.vɪʒ.ən/","img":"photo-1593359677879-a4bb92f829d1","m":0,"hasRich":true,
+       "def":"a device showing moving pictures",
+       "ex":"We watch <b>television</b> every night.","exZh":"我们每晚看电视。","exSrc":"KET 2022",
+       "roots":[{"s":"tele-","t":"prefix","l":"远"},{"s":"vis","t":"root","l":"看"},{"s":"-ion","t":"suffix","l":"名词"}],
+       "rm":"<b>tele-</b>(远)+ <b>vis</b>(看)+ <b>-ion</b>(名词)→ 远距离看 = 电视",
+       "hk":"<b>tele</b>(远)+ <b>vision</b>(视)→ 远程视觉 = 电视!",
+       "fam":["TV","watch","movie","show","programme"]},
+      {"en":"underground","zh":"地铁","ph":"/ˈʌn.də.ɡraʊnd/","img":"photo-1474487548417-781cb71495f3","m":0,"hasRich":true,
+       "def":"below the ground; subway",
+       "ex":"I take the <b>underground</b> to work.","exZh":"我坐地铁上班。","exSrc":"KET 2023",
+       "roots":[{"s":"under-","t":"prefix","l":"下面"},{"s":"ground","t":"root","l":"地面"}],
+       "rm":"<b>under-</b>(下面)+ <b>ground</b>(地面)→ 地下 → 地铁",
+       "hk":"<b>under</b>(下)+ <b>ground</b>(地)= 地下!地下铁路 = 地铁",
+       "fam":["subway","train","metro","tube","station"]}
+    ]
+  },
+  "school": {
+    "name":"学校 & 教育","emoji":"🏫",
+    "color":"linear-gradient(135deg,#7A4570,#4A2A45)",
+    "words":[
+      {"en":"classroom","zh":"教室","ph":"/ˈklɑːs.ruːm/","img":"photo-1580582932707-520aed937b7b","m":0,"hasRich":true,
+       "def":"a room for lessons",
+       "ex":"Our <b>classroom</b> is big.","exZh":"我们教室很大。","exSrc":"KET 2021",
+       "roots":[{"s":"class","t":"root","l":"班级"},{"s":"room","t":"root","l":"房间"}],
+       "rm":"<b>class</b>(班级)+ <b>room</b>(房间)→ 上课的房间",
+       "hk":"<b>class</b>(班级)+ <b>room</b>(房间)= 教室!",
+       "fam":["school","student","teacher","desk","lesson"]},
+      {"en":"describe","zh":"描述","ph":"/dɪˈskraɪb/","img":"photo-1455390582262-044cdead277a","m":0,"hasRich":true,
+       "def":"to say what something is like",
+       "ex":"Can you <b>describe</b> your teacher?","exZh":"你能描述一下老师吗?","exSrc":"KET 2023",
+       "roots":[{"s":"de-","t":"prefix","l":"向下"},{"s":"scribe","t":"root","l":"写"}],
+       "rm":"<b>de-</b>(向下)+ <b>scribe</b>(拉丁语『写』)→ 写下来 → 描述",
+       "hk":"<b>de</b>(下)+ <b>scribe</b>(写)→ 写下来就是描述!同根:subscribe(订阅)",
+       "fam":["explain","tell","say","write","story"]},
+      {"en":"dictionary","zh":"字典","ph":"/ˈdɪk.ʃən.ər.i/","img":"photo-1586695054-bc74a3d1ad5e","m":0,"hasRich":true,
+       "def":"a book of word meanings",
+       "ex":"Look it up in the <b>dictionary</b>.","exZh":"查一下字典。","exSrc":"KET 2022",
+       "roots":[{"s":"dict-","t":"root","l":"说"},{"s":"-ionary","t":"suffix","l":"名词"}],
+       "rm":"<b>dict-</b>(拉丁语『说』)+ <b>-ionary</b>(合集)→ 词语说法合集 → 字典",
+       "hk":"<b>dict</b>(说)→ 告诉你单词怎么说的书!同根:predict(预测)",
+       "fam":["word","book","language","read","meaning"]},
+      {"en":"education","zh":"教育","ph":"/ˌedʒ.uˈkeɪ.ʃən/","img":"photo-1503676260728-1c00da094a0b","m":0,"hasRich":true,
+       "def":"the process of teaching",
+       "ex":"<b>Education</b> is very important.","exZh":"教育非常重要。","exSrc":"KET 2023",
+       "roots":[{"s":"e-","t":"prefix","l":"向外"},{"s":"duc","t":"root","l":"引导"},{"s":"-ation","t":"suffix","l":"名词"}],
+       "rm":"<b>e-</b>(向外)+ <b>duc</b>(拉丁语『引导』)+ <b>-ation</b>(名词)→ 把人引导出来 → 教育",
+       "hk":"<b>e</b>(外)+ <b>duc</b>(引导)→ 从无知『引导出来』!",
+       "fam":["school","teach","learn","student","study"]},
+      {"en":"excellent","zh":"优秀的","ph":"/ˈek.səl.ənt/","img":"photo-1503676260728-1c00da094a0b","m":0,"hasRich":true,
+       "def":"extremely good",
+       "ex":"Your English is <b>excellent</b>!","exZh":"你的英语太棒了!","exSrc":"KET 2023",
+       "roots":[{"s":"ex-","t":"prefix","l":"超"},{"s":"cell","t":"root","l":"高升"},{"s":"-ent","t":"suffix","l":"形容词"}],
+       "rm":"<b>ex-</b>(超越)+ <b>cell</b>(拉丁语『高升』)+ <b>-ent</b>(形容词)→ 超群出众",
+       "hk":"<b>ex</b>(超出)+ <b>cellent</b>(突起)→ 鹤立鸡群!",
+       "fam":["great","perfect","wonderful","good"]},
+      {"en":"homework","zh":"作业","ph":"/ˈhəʊm.wɜːk/","img":"photo-1497633762265-9d179a990aa6","m":0,"hasRich":true,
+       "def":"school work done at home",
+       "ex":"Have you finished your <b>homework</b>?","exZh":"作业做完了吗?","exSrc":"KET 2022",
+       "roots":[{"s":"home","t":"root","l":"家"},{"s":"work","t":"root","l":"工作"}],
+       "rm":"<b>home</b>(家)+ <b>work</b>(工作)→ 在家的工作",
+       "hk":"<b>home</b>(家)+ <b>work</b>(工作)= 家庭作业!",
+       "fam":["school","study","lesson","task","class"]},
+      {"en":"international","zh":"国际的","ph":"/ˌɪn.təˈnæʃ.ən.əl/","img":"photo-1488646953014-85cb44e25828","m":0,"hasRich":true,
+       "def":"involving two or more countries",
+       "ex":"English is an <b>international</b> language.","exZh":"英语是国际语言。","exSrc":"KET 2023",
+       "roots":[{"s":"inter-","t":"prefix","l":"之间"},{"s":"nation","t":"root","l":"国家"},{"s":"-al","t":"suffix","l":"形容词"}],
+       "rm":"<b>inter-</b>(之间)+ <b>nation</b>(国家)+ <b>-al</b>(形容词)→ 国家之间的",
+       "hk":"<b>inter</b>(之间)+ <b>national</b>(国家的)= 国家间 = 国际!",
+       "fam":["country","world","language","global","foreign"]},
+      {"en":"library","zh":"图书馆","ph":"/ˈlaɪ.brər.i/","img":"photo-1481627834876-b7833e8f5570","m":0,"hasRich":true,
+       "def":"a place for books",
+       "ex":"I borrowed this from the <b>library</b>.","exZh":"这本我从图书馆借的。","exSrc":"KET 2022",
+       "roots":[{"s":"libr","t":"root","l":"书"},{"s":"-ary","t":"suffix","l":"地方"}],
+       "rm":"<b>libr</b>(拉丁语 <i>liber</i>『书』)+ <b>-ary</b>(地方)→ 存书的地方",
+       "hk":"<b>libr</b>(书)+ <b>ary</b>(地方)= 图书馆!",
+       "fam":["book","read","study","school","learn"]},
+      {"en":"student","zh":"学生","ph":"/ˈstjuː.dənt/","img":"photo-1523240795612-9a054b0db644","m":0,"hasRich":true,
+       "def":"a person who studies",
+       "ex":"She is a good <b>student</b>.","exZh":"她是好学生。","exSrc":"KET 2021",
+       "roots":[{"s":"stud","t":"root","l":"热情"},{"s":"-ent","t":"suffix","l":"人"}],
+       "rm":"<b>stud</b>(拉丁语『热情、专注』)+ <b>-ent</b>(人)→ 专心学习的人",
+       "hk":"<b>stud-y</b>(学习)+ <b>-ent</b>(人)→ 学习的人!",
+       "fam":["study","school","teacher","class","learn"]},
+      {"en":"university","zh":"大学","ph":"/ˌjuː.nɪˈvɜː.sɪ.ti/","img":"photo-1562774053-701939374585","m":0,"hasRich":true,
+       "def":"a place for higher education",
+       "ex":"She goes to <b>university</b> next year.","exZh":"她明年上大学。","exSrc":"KET 2023",
+       "roots":[{"s":"uni-","t":"prefix","l":"一体"},{"s":"vers","t":"root","l":"转动"},{"s":"-ity","t":"suffix","l":"名词"}],
+       "rm":"<b>uni-</b>(一体)+ <b>vers</b>(转动)+ <b>-ity</b>(名词)→ 各学科联合 → 综合大学",
+       "hk":"<b>uni</b>(一体)+ <b>verse</b>(宇宙)→ 汇集各学科的『一个宇宙』!",
+       "fam":["school","college","student","study","education"]}
+    ]
+  },
+  "home": {
+    "name":"家庭 & 住所","emoji":"🏠",
+    "color":"linear-gradient(135deg,#C99A5B,#7A5528)",
+    "words":[
+      {"en":"bathroom","zh":"浴室","ph":"/ˈbɑːθ.ruːm/","img":"photo-1552321554-5fefe8c9ef14","m":0,"hasRich":true,
+       "def":"a room with a bath or shower",
+       "ex":"The <b>bathroom</b> is upstairs.","exZh":"浴室在楼上。","exSrc":"KET 2021",
+       "roots":[{"s":"bath","t":"root","l":"洗澡"},{"s":"room","t":"root","l":"房间"}],
+       "rm":"<b>bath</b>(洗澡)+ <b>room</b>(房间)→ 洗澡的房间",
+       "hk":"<b>bath</b>(洗澡)+ <b>room</b>(房间)= 浴室!",
+       "fam":["toilet","shower","bath","sink","house"]},
+      {"en":"bedroom","zh":"卧室","ph":"/ˈbed.ruːm/","img":"photo-1505691938895-1758d7feb511","m":0,"hasRich":true,
+       "def":"a room for sleeping",
+       "ex":"My <b>bedroom</b> has a big window.","exZh":"我的卧室有个大窗户。","exSrc":"KET 2021",
+       "roots":[{"s":"bed","t":"root","l":"床"},{"s":"room","t":"root","l":"房间"}],
+       "rm":"<b>bed</b>(床)+ <b>room</b>(房间)→ 放床的房间",
+       "hk":"<b>bed</b>(床)+ <b>room</b>(房间)= 卧室!",
+       "fam":["bed","sleep","room","pillow","house"]},
+      {"en":"comfortable","zh":"舒适的","ph":"/ˈkʌm.fə.tə.bəl/","img":"photo-1555041469-a586c61ea9bc","m":0,"hasRich":true,
+       "def":"feeling relaxed and pleasant",
+       "ex":"This sofa is very <b>comfortable</b>.","exZh":"这个沙发很舒服。","exSrc":"KET 2023",
+       "roots":[{"s":"com-","t":"prefix","l":"共同"},{"s":"fort","t":"root","l":"力量"},{"s":"-able","t":"suffix","l":"可以"}],
+       "rm":"<b>com-</b>(完全)+ <b>fort</b>(力量/堡垒)+ <b>-able</b>(可以)→ 像堡垒一样安全 → 舒适",
+       "hk":"<b>com</b>(完全)+ <b>fort</b>(堡垒)→ 完全像堡垒一样安全!",
+       "fam":["sofa","bed","rest","relax","soft"]},
+      {"en":"downstairs","zh":"楼下","ph":"/ˌdaʊnˈsteəz/","img":"photo-1503594384566-461fe158e797","m":0,"hasRich":true,
+       "def":"on a lower floor",
+       "ex":"Mum is <b>downstairs</b>.","exZh":"妈妈在楼下。","exSrc":"KET 2022",
+       "roots":[{"s":"down-","t":"prefix","l":"向下"},{"s":"stairs","t":"root","l":"楼梯"}],
+       "rm":"<b>down</b>(向下)+ <b>stairs</b>(楼梯)→ 沿楼梯向下 → 楼下",
+       "hk":"<b>down</b>(下)+ <b>stairs</b>(楼梯)= 楼下!",
+       "fam":["upstairs","floor","house","step","stairs"]},
+      {"en":"upstairs","zh":"楼上","ph":"/ˌʌpˈsteəz/","img":"photo-1503594384566-461fe158e797","m":0,"hasRich":true,
+       "def":"on a higher floor",
+       "ex":"My bedroom is <b>upstairs</b>.","exZh":"我卧室在楼上。","exSrc":"KET 2022",
+       "roots":[{"s":"up-","t":"prefix","l":"向上"},{"s":"stairs","t":"root","l":"楼梯"}],
+       "rm":"<b>up</b>(向上)+ <b>stairs</b>(楼梯)→ 沿楼梯向上 → 楼上",
+       "hk":"<b>up</b>(上)+ <b>stairs</b>(楼梯)= 楼上!",
+       "fam":["downstairs","floor","house","step","stairs"]},
+      {"en":"family","zh":"家庭","ph":"/ˈfæm.əl.i/","img":"photo-1511895426328-dc8714191300","m":0,"hasRich":true,
+       "def":"a group of related people",
+       "ex":"I love my <b>family</b>.","exZh":"我爱我的家人。","exSrc":"KET 2021",
+       "roots":[{"s":"fam","t":"root","l":"家庭"},{"s":"-ily","t":"suffix","l":"名词"}],
+       "rm":"源自拉丁语 <i>familia</i>(家庭成员),同源:familiar(熟悉的)",
+       "hk":"<b>F</b>ather <b>A</b>nd <b>M</b>other <b>I</b> <b>L</b>ove <b>Y</b>ou!",
+       "fam":["father","mother","brother","sister","parent"]},
+      {"en":"grandfather","zh":"祖父","ph":"/ˈɡrænd.fɑː.ðər/","img":"photo-1544005313-94ddf0286df2","m":0,"hasRich":true,
+       "def":"father of your parent",
+       "ex":"My <b>grandfather</b> is 80.","exZh":"我爷爷80岁。","exSrc":"KET 2021",
+       "roots":[{"s":"grand-","t":"prefix","l":"大"},{"s":"father","t":"root","l":"父亲"}],
+       "rm":"<b>grand-</b>(大/高一辈)+ <b>father</b>(父亲)→ 大父亲 → 祖父",
+       "hk":"<b>grand</b>(大)+ <b>father</b>(父亲)= 爷爷/外公!",
+       "fam":["grandmother","father","family","mother","parent"]},
+      {"en":"grandmother","zh":"祖母","ph":"/ˈɡræn.mʌð.ər/","img":"photo-1494790108377-be9c29b29330","m":0,"hasRich":true,
+       "def":"mother of your parent",
+       "ex":"My <b>grandmother</b> makes great cakes.","exZh":"我奶奶做蛋糕超棒。","exSrc":"KET 2021",
+       "roots":[{"s":"grand-","t":"prefix","l":"大"},{"s":"mother","t":"root","l":"母亲"}],
+       "rm":"<b>grand-</b>(大)+ <b>mother</b>(母亲)→ 大母亲 → 祖母",
+       "hk":"<b>grand</b>(大)+ <b>mother</b>(母亲)= 奶奶/外婆!",
+       "fam":["grandfather","mother","father","family","parent"]}
+    ]
+  },
+  "daily": {
+    "name":"日常 & 其他","emoji":"💫",
+    "color":"linear-gradient(135deg,#7A8A5E,#4A5838)",
+    "words":[
+      {"en":"remember","zh":"记得","ph":"/rɪˈmem.bər/","img":"photo-1455390582262-044cdead277a","m":0,"hasRich":true,
+       "def":"to keep something in mind",
+       "ex":"I <b>remember</b> her name.","exZh":"我记得她的名字。","exSrc":"KET 2022",
+       "roots":[{"s":"re-","t":"prefix","l":"再"},{"s":"member","t":"root","l":"提及"}],
+       "rm":"<b>re-</b>(再)+ <b>member</b>(拉丁语『记起』)→ 再次想起",
+       "hk":"<b>re</b>(再)+ <b>member</b>(成员)→ 再次提及脑中成员 = 记得!",
+       "fam":["forget","memory","recall","mind","remind"]},
+      {"en":"understand","zh":"理解","ph":"/ˌʌn.dəˈstænd/","img":"photo-1456513080510-7bf3a84b82f8","m":0,"hasRich":true,
+       "def":"to know the meaning",
+       "ex":"I don't <b>understand</b> this.","exZh":"我不明白。","exSrc":"KET 2022",
+       "roots":[{"s":"under-","t":"prefix","l":"底下"},{"s":"stand","t":"root","l":"站立"}],
+       "rm":"<b>under-</b>(底下)+ <b>stand</b>(站)→ 站在下面仔细看 → 理解",
+       "hk":"<b>under</b>(下)+ <b>stand</b>(站)= 站在下面看懂了!",
+       "fam":["know","learn","realise","mean","explain"]},
+      {"en":"beautiful","zh":"美丽的","ph":"/ˈbjuː.tɪ.fəl/","img":"photo-1490750967868-88aa4486c946","m":0,"hasRich":true,
+       "def":"very attractive",
+       "ex":"Look at this <b>beautiful</b> flower!","exZh":"看这朵美丽的花!","exSrc":"KET 2021",
+       "roots":[{"s":"beauty","t":"root","l":"美丽"},{"s":"-ful","t":"suffix","l":"充满"}],
+       "rm":"<b>beauty</b>(美丽)+ <b>-ful</b>(充满)→ 充满美丽的",
+       "hk":"<b>beauty</b>(美)+ <b>ful</b>(满)= 美丽满满!",
+       "fam":["pretty","lovely","nice","handsome","wonderful"]},
+      {"en":"wonderful","zh":"精彩的","ph":"/ˈwʌn.də.fəl/","img":"photo-1519335928080-5c38c10ad56c","m":0,"hasRich":true,
+       "def":"extremely good",
+       "ex":"What a <b>wonderful</b> day!","exZh":"多美好的一天!","exSrc":"KET 2022",
+       "roots":[{"s":"wonder","t":"root","l":"惊奇"},{"s":"-ful","t":"suffix","l":"充满"}],
+       "rm":"<b>wonder</b>(惊奇)+ <b>-ful</b>(充满)→ 令人惊奇的 → 极好的",
+       "hk":"<b>wonder</b>(惊奇)+ <b>ful</b>(满)= 满满惊喜!",
+       "fam":["great","excellent","amazing","nice","lovely"]},
+      {"en":"useful","zh":"有用的","ph":"/ˈjuːs.fəl/","img":"photo-1517336714731-489689fd1ca8","m":0,"hasRich":true,
+       "def":"helping you to do something",
+       "ex":"This app is very <b>useful</b>.","exZh":"这个应用很实用。","exSrc":"KET 2021",
+       "roots":[{"s":"use","t":"root","l":"使用"},{"s":"-ful","t":"suffix","l":"充满"}],
+       "rm":"<b>use</b>(使用)+ <b>-ful</b>(充满)→ 充满用处的",
+       "hk":"<b>use</b>(用)+ <b>ful</b>(满)= 满是用处!",
+       "fam":["useless","helpful","good","practical","handy"]},
+      {"en":"friendly","zh":"友好的","ph":"/ˈfrend.li/","img":"photo-1529156069898-49953e39b3ac","m":0,"hasRich":true,
+       "def":"kind and pleasant",
+       "ex":"Our neighbours are <b>friendly</b>.","exZh":"邻居们很友好。","exSrc":"KET 2022",
+       "roots":[{"s":"friend","t":"root","l":"朋友"},{"s":"-ly","t":"suffix","l":"形容词"}],
+       "rm":"<b>friend</b>(朋友)+ <b>-ly</b>(形容词)→ 像朋友的",
+       "hk":"<b>friend</b>(朋友)+ <b>ly</b>(形)= 像朋友一样 = 友好!",
+       "fam":["kind","nice","helpful","polite","warm"]},
+      {"en":"dangerous","zh":"危险的","ph":"/ˈdeɪn.dʒər.əs/","img":"photo-1584515933487-779824d29309","m":0,"hasRich":true,
+       "def":"likely to cause harm",
+       "ex":"Smoking is <b>dangerous</b>.","exZh":"吸烟很危险。","exSrc":"KET 2023",
+       "roots":[{"s":"danger","t":"root","l":"危险"},{"s":"-ous","t":"suffix","l":"形容词"}],
+       "rm":"<b>danger</b>(危险)+ <b>-ous</b>(形容词)→ 充满危险的",
+       "hk":"<b>danger</b>(危险)+ <b>ous</b>(形)= 危险的!",
+       "fam":["safe","risk","careful","warning","harm"]},
+      {"en":"impossible","zh":"不可能的","ph":"/ɪmˈpɒs.ə.bəl/","img":"photo-1519452575417-564c1401ecc0","m":0,"hasRich":true,
+       "def":"not possible",
+       "ex":"It's <b>impossible</b> to finish today.","exZh":"今天不可能做完。","exSrc":"KET 2023",
+       "roots":[{"s":"im-","t":"prefix","l":"不"},{"s":"poss","t":"root","l":"能"},{"s":"-ible","t":"suffix","l":"可以"}],
+       "rm":"<b>im-</b>(不)+ <b>poss</b>(能)+ <b>-ible</b>(可以)→ 不可能的",
+       "hk":"<b>im</b>(不)+ <b>possible</b>(可能)= 不可能!",
+       "fam":["possible","difficult","hard","easy","likely"]},
+      {"en":"tomorrow","zh":"明天","ph":"/təˈmɒr.əʊ/","img":"photo-1506260408121-e353d10b87c7","m":0,"hasRich":true,
+       "def":"the day after today",
+       "ex":"See you <b>tomorrow</b>!","exZh":"明天见!","exSrc":"KET 2021",
+       "roots":[{"s":"to-","t":"prefix","l":"至"},{"s":"morrow","t":"root","l":"早晨"}],
+       "rm":"<b>to-</b>(至)+ <b>morrow</b>(古英语『早晨』)→ 到明早 → 明天",
+       "hk":"<b>to</b>(到)+ <b>morrow</b>(明早)= 明天!",
+       "fam":["today","tonight","yesterday","day","week"]},
+      {"en":"birthday","zh":"生日","ph":"/ˈbɜːθ.deɪ/","img":"photo-1464347744102-11db6282f854","m":0,"hasRich":true,
+       "def":"the day you were born",
+       "ex":"Happy <b>birthday</b>!","exZh":"生日快乐!","exSrc":"KET 2021",
+       "roots":[{"s":"birth","t":"root","l":"出生"},{"s":"day","t":"root","l":"日"}],
+       "rm":"<b>birth</b>(出生)+ <b>day</b>(日)→ 出生的日子",
+       "hk":"<b>birth</b>(出生)+ <b>day</b>(日)= 生日!",
+       "fam":["party","cake","present","celebrate","age"]},
+      {"en":"weekend","zh":"周末","ph":"/ˌwiːkˈend/","img":"photo-1507525428034-b723cf961d3e","m":0,"hasRich":true,
+       "def":"Saturday and Sunday",
+       "ex":"Have a nice <b>weekend</b>!","exZh":"周末愉快!","exSrc":"KET 2021",
+       "roots":[{"s":"week","t":"root","l":"周"},{"s":"end","t":"root","l":"末"}],
+       "rm":"<b>week</b>(周)+ <b>end</b>(末)→ 周末",
+       "hk":"<b>week</b>(周)+ <b>end</b>(末)= 周末!",
+       "fam":["weekday","Saturday","Sunday","week","holiday"]}
+    ]
+  }
+};
+
+const IMG_BASE = 'https://images.unsplash.com/';
+const IMG_PARAMS = '?w=640&h=400&fit=crop&auto=format&q=75';
+
+let ALL_WORDS = [];
+for(const tid in TOPICS_DATA){
+  TOPICS_DATA[tid].words.forEach(w => {
+    w.topic = tid;
+    ALL_WORDS.push(w);
+  });
+}
+
+let currentTopic = Object.keys(TOPICS_DATA)[0];
+let curList = TOPICS_DATA[currentTopic].words;
+let ci = 0, xp = 0, learned = 0;
+let wrongBook = {}, timerInterval = null;
+
+function getImg(w){ return IMG_BASE + w.img + IMG_PARAMS; }
+
+function init(){
+  buildTopics();
+  buildTopicSelector();
+  buildCal();
+  renderLearn();
+  renderWB();
+}
+
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.sb-item').forEach(s=>s.classList.remove('active'));
+  const sbMap={'pgHome':0,'pgLearn':1,'pgGames':2,'pgWrong':5,'pgProfile':6};
+  const sbItems=document.querySelectorAll('.sb-item');
+  if(sbMap[id]!==undefined && sbItems[sbMap[id]]) sbItems[sbMap[id]].classList.add('active');
+  const mIds=['pgHome','pgLearn','pgGames','pgWrong','pgProfile'];
+  document.querySelectorAll('.mob-nav .mn').forEach((b,i)=>b.classList.toggle('active', mIds[i]===id));
+  if(id==='pgWrong') renderWB();
+  document.querySelector('.main-scroll').scrollTo(0,0);
+}
+
+function buildTopics(){
+  const tcColors = [
+    {grad:'linear-gradient(135deg,#A87C3A,#7A5528)', ibg:'rgba(168,124,58,.1)', ibdr:'rgba(168,124,58,.25)'},
+    {grad:'linear-gradient(135deg,#3E7A6A,#1F4A3E)', ibg:'rgba(62,122,106,.1)', ibdr:'rgba(62,122,106,.25)'},
+    {grad:'linear-gradient(135deg,#7A4570,#4A2A45)', ibg:'rgba(122,69,112,.08)', ibdr:'rgba(122,69,112,.25)'},
+    {grad:'linear-gradient(135deg,#C99A5B,#7A5528)', ibg:'rgba(201,154,91,.1)', ibdr:'rgba(201,154,91,.3)'},
+    {grad:'linear-gradient(135deg,#7A8A5E,#4A5838)', ibg:'rgba(122,138,94,.1)', ibdr:'rgba(122,138,94,.3)'},
+  ];
+  document.getElementById('tGrid').innerHTML = Object.entries(TOPICS_DATA).map(([tid,t],i)=>{
+    const c = tcColors[i%tcColors.length];
+    return `<div class="tc" style="--tc-grad:${c.grad};--tc-icbg:${c.ibg};--tc-icbdr:${c.ibdr}" onclick="switchTopic('${tid}');go('pgLearn')">
+      <div class="tc-emoji">${t.emoji}</div>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-cnt">${t.words.length} 词 · 全含词根故事</div>
+    </div>`;
+  }).join('');
+}
+
+function buildTopicSelector(){
+  const sel = document.getElementById('topicSel');
+  sel.innerHTML = Object.entries(TOPICS_DATA).map(([tid,t])=>
+    `<option value="${tid}">${t.emoji} ${t.name} (${t.words.length})</option>`
+  ).join('');
+  sel.value = currentTopic;
+}
+
+function switchTopic(tid){
+  currentTopic = tid;
+  curList = TOPICS_DATA[tid].words;
+  ci = 0;
+  document.getElementById('topicSel').value = tid;
+  renderLearn();
+}
+
+function flip(){ document.getElementById('fc').classList.toggle('flipped'); }
+
+function renderLearn(){
+  const w = curList[ci];
+  document.getElementById('fc').classList.remove('flipped');
+  document.getElementById('fImg').src = getImg(w);
+  document.getElementById('fW').textContent = w.en;
+  document.getElementById('fPh').textContent = w.ph || '';
+
+  const back = document.getElementById('flBack');
+  if(w.hasRich){
+    back.innerHTML = `
+      <div class="fb-zh">${w.zh}</div>
+      <div class="fb-def">${w.def}</div>
+      <div class="fb-ex">
+        <div class="fb-ex-en">${w.ex}</div>
+        <div class="fb-ex-zh">${w.exZh}</div>
+        <div class="fb-src">${w.exSrc}</div>
+      </div>
+      <div class="fl-tap" style="margin-top:14px">↻ 点击返回</div>`;
+  } else {
+    back.innerHTML = `
+      <div class="fb-simple">
+        <div class="fb-zh">${w.zh}</div>
+        <div class="fb-simple-tag">↻ 点击返回</div>
+      </div>`;
+  }
+
+  document.getElementById('fnCnt').textContent = `${ci+1} / ${curList.length}`;
+  document.getElementById('prevW').disabled = ci===0;
+  document.getElementById('nextW').disabled = ci===curList.length-1;
+
+  const rich = document.getElementById('richArea');
+  if(w.hasRich){
+    rich.innerHTML = `
+      <div class="const" id="cA"><div class="c-title">✦ 词根星空图</div></div>
+      <div class="wt"><div class="wt-t">词根拆解</div><div class="tr-row" id="tR"></div><div class="wt-m" id="tM"></div></div>
+      <div class="hook"><div class="hook-i">💡</div><div class="hook-t" id="hkT"></div></div>`;
+    renderTree(w);
+    setTimeout(()=>renderConst(w), 50);
+    document.getElementById('hkT').innerHTML = w.hk;
+  } else {
+    rich.innerHTML = `<div class="rich-hint">💫 这个词暂无词根故事,但可以通过闪卡和练习来记忆</div>`;
+  }
+
+  renderMast(w);
+  document.getElementById('qP').classList.remove('show');
+  document.querySelectorAll('.qm').forEach(b=>b.classList.remove('active'));
+}
+
+function navW(d){
+  ci = Math.max(0, Math.min(curList.length-1, ci+d));
+  learned = Math.max(learned, Object.keys(TOPICS_DATA).indexOf(currentTopic)*50 + ci + 1);
+  renderLearn();
+  document.querySelector('.main-scroll').scrollTo({top:0,behavior:'smooth'});
+}
+
+function spk(){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(curList[ci].en);
+  u.lang = 'en-GB'; u.rate = .82;
+  speechSynthesis.speak(u);
+}
+
+function renderTree(w){
+  const r = document.getElementById('tR');
+  if(!r) return;
+  r.innerHTML = '';
+  w.roots.forEach((rt,i)=>{
+    if(i>0){
+      const p = document.createElement('span'); p.className='tr-plus'; p.textContent='+';
+      r.appendChild(p);
+    }
+    const d = document.createElement('div'); d.className='tr-seg';
+    const c = rt.t==='prefix'?'ts-pre':rt.t==='root'?'ts-rt':'ts-suf';
+    d.innerHTML = `<div class="ts-b ${c}">${rt.s}</div><div class="ts-l">${rt.l}</div>`;
+    r.appendChild(d);
+  });
+  document.getElementById('tM').innerHTML = w.rm;
+}
+
+function renderConst(w){
+  const a = document.getElementById('cA');
+  if(!a) return;
+  a.innerHTML = '<div class="c-title">✦ 词根星空图</div>';
+  const WW = a.offsetWidth || 520, HH = a.offsetHeight || 280;
+  const cx = WW/2, cy = HH/2;
+  for(let i=0;i<30;i++){
+    const s = document.createElement('div'); s.className='c-s dim';
+    const sz = 1+Math.random()*2.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;`;
+    a.appendChild(s);
+  }
+  const c = document.createElement('div'); c.className='c-s ctr';
+  c.style.cssText=`width:16px;height:16px;left:${cx-8}px;top:${cy-8}px;`;
+  a.appendChild(c);
+  const cl = document.createElement('div'); cl.className='c-lb ctr-lb';
+  cl.style.cssText=`left:${cx-60}px;top:${cy+16}px;width:120px;`;
+  cl.textContent = w.en;
+  a.appendChild(cl);
+
+  const fam = w.fam||[];
+  const rad = Math.min(WW,HH)*.33;
+  fam.forEach((fw,i)=>{
+    const ang = (Math.PI*2/fam.length)*i - Math.PI/2;
+    const ox = cx+Math.cos(ang)*rad, oy = cy+Math.sin(ang)*rad;
+    const ln = document.createElement('div'); ln.className='c-ln';
+    const dx = ox-cx, dy = oy-cy;
+    const len = Math.sqrt(dx*dx+dy*dy), deg = Math.atan2(dy,dx)*180/Math.PI;
+    ln.style.cssText=`left:${cx}px;top:${cy}px;width:${len}px;transform:rotate(${deg}deg);`;
+    a.appendChild(ln);
+    const st = document.createElement('div'); st.className='c-s orb';
+    st.style.cssText=`width:10px;height:10px;left:${ox-5}px;top:${oy-5}px;`;
+    st.onclick = ()=>toast(fw);
+    a.appendChild(st);
+    const lb = document.createElement('div'); lb.className='c-lb';
+    lb.style.cssText=`left:${ox-32}px;top:${oy+10}px;width:64px;`;
+    lb.textContent = fw;
+    a.appendChild(lb);
+  });
+}
+
+function renderMast(w){
+  const p = w.m||0;
+  const circ = 2*Math.PI*23, off = circ-(p/100)*circ;
+  document.getElementById('wF').style.strokeDashoffset = off;
+  document.getElementById('mP').textContent = p+'%';
+  document.getElementById('wF').style.stroke = p<40?'#B8444A':p<75?'#A87C3A':'#7A8A5E';
+  document.getElementById('mSch').textContent = '⏰ '+(p<40?'明天':p<75?'3天后':'1周后')+'复习';
+}
+
+function rate(l){
+  curList[ci].m = [0,50,95][l];
+  renderMast(curList[ci]);
+  xp += [0,3,5][l];
+  updateHUD();
+  toast(['📌 明天优先复习','🔄 3天后复习','✅ 1周后复习'][l]);
+}
+
+function getDecoys(correct, n){
+  const pool = ALL_WORDS.filter(w=>w.zh!==correct);
+  const shuffled = pool.sort(()=>Math.random()-.5);
+  const picked = []; const seen = new Set([correct]);
+  for(const w of shuffled){
+    if(picked.length>=n) break;
+    if(!seen.has(w.zh)){ seen.add(w.zh); picked.push(w.zh); }
+  }
+  return picked;
+}
+
+function loadQ(type,btn){
+  document.querySelectorAll('.qm').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const p = document.getElementById('qP'); p.classList.add('show');
+  document.getElementById('qFb').className = 'qp-fb';
+  document.getElementById('qNxt').style.display = 'none';
+  const w = curList[ci];
+  if(type==='mc'){
+    document.getElementById('qL').textContent = '选择题';
+    document.getElementById('qQ').innerHTML = `"<b>${w.en}</b>" 的中文意思是?`;
+    const d = getDecoys(w.zh, 3);
+    const o = [w.zh,...d].sort(()=>Math.random()-.5);
+    document.getElementById('qB').innerHTML = `<div class="mc-g">${o.map(x=>`<button class="mc-b" onclick="chkMC(this,\`${x}\`,\`${w.zh}\`)">${x}</button>`).join('')}</div>`;
+  }
+  if(type==='spell'){
+    document.getElementById('qL').textContent = '听写拼写';
+    document.getElementById('qQ').innerHTML = `听发音,拼出单词(提示:${w.zh})`;
+    document.getElementById('qB').innerHTML = `<button class="pill pill-ghost" onclick="spk()" style="margin-bottom:12px">🔊 播放发音</button><br><input class="sp-in" id="sIn" placeholder="拼写单词…" onkeydown="if(event.key==='Enter')chkSpell()"><button class="pill pill-acc" onclick="chkSpell()">确认</button>`;
+    setTimeout(()=>{spk();document.getElementById('sIn')?.focus();}, 300);
+  }
+  p.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function chkMC(b,c,a){
+  document.querySelectorAll('.mc-b').forEach(x=>{x.disabled=true;x.onclick=null;});
+  const ok = c===a;
+  b.classList.add(ok?'correct':'wrong');
+  if(!ok){
+    document.querySelectorAll('.mc-b').forEach(x=>{if(x.textContent===a)x.classList.add('correct');});
+    addWrong(curList[ci]);
+  }
+  showFb(ok);
+}
+
+function chkSpell(){
+  const i = document.getElementById('sIn'); if(!i) return;
+  const ok = i.value.trim().toLowerCase() === curList[ci].en.toLowerCase();
+  i.classList.add(ok?'correct':'wrong'); i.disabled = true;
+  if(!ok) addWrong(curList[ci]);
+  showFb(ok);
+}
+
+function showFb(ok){
+  const f = document.getElementById('qFb'), w = curList[ci];
+  f.className = `qp-fb show ${ok?'ok':'err'}`;
+  f.innerHTML = ok ? `✅ 正确!<b>${w.en}</b> = ${w.zh}` : `❌ 答案:<b>${w.en}</b>(${w.zh})`;
+  document.getElementById('qNxt').style.display = 'inline-flex';
+  if(ok){ xp+=5; curList[ci].m = Math.min(100, (curList[ci].m||0)+20); renderMast(curList[ci]); }
+  updateHUD();
+}
+
+function addWrong(w){
+  if(!wrongBook[w.en]) wrongBook[w.en] = {en:w.en, zh:w.zh, count:0};
+  wrongBook[w.en].count++;
+  updateWBBadge();
+}
+
+function renderWB(){
+  const list = document.getElementById('wbList');
+  const items = Object.values(wrongBook).sort((a,b)=>b.count-a.count);
+  if(!items.length){ list.innerHTML = '<div class="wb-empty">🎉 还没有错词,继续保持!</div>'; return; }
+  list.innerHTML = items.map(w=>`<div class="wb-item"><div><div class="wb-word">${w.en}</div><div class="wb-zh">${w.zh}</div></div><div class="wb-count">错 ${w.count} 次</div></div>`).join('');
+}
+
+function updateWBBadge(){
+  const n = Object.keys(wrongBook).length;
+  const b = document.getElementById('wbBadge2');
+  if(b){ b.style.display = n?'block':'none'; b.textContent = n; }
+}
+
+function initMatch(){
+  const pool = curList.slice().sort(()=>Math.random()-.5).slice(0,6);
+  const cards = [...pool.map(w=>({id:w.en,text:w.en,type:'en'})),...pool.map(w=>({id:w.en,text:w.zh,type:'zh'}))].sort(()=>Math.random()-.5);
+  document.getElementById('gameArea').innerHTML = `<div class="sec-t">🔗 单词连连看</div><p style="font-size:14px;color:var(--t2);margin-bottom:18px">点击英文和对应中文完成配对 · ${TOPICS_DATA[currentTopic].emoji} ${TOPICS_DATA[currentTopic].name}</p><div class="match-grid">${cards.map(c=>`<div class="match-card" data-id="${c.id}" data-type="${c.type}" onclick="matchClick(this)">${c.text}</div>`).join('')}</div>`;
+  window._mSel = null; window._mCnt = 0; window._mTotal = pool.length;
+}
+
+function matchClick(el){
+  if(el.classList.contains('matched')) return;
+  if(window._mSel){
+    if(window._mSel===el){ el.classList.remove('selected'); window._mSel=null; return; }
+    const s = window._mSel;
+    if(s.dataset.id===el.dataset.id && s.dataset.type!==el.dataset.type){
+      s.classList.remove('selected'); s.classList.add('matched'); el.classList.add('matched');
+      window._mCnt++; xp+=5; updateHUD();
+      if(window._mCnt>=window._mTotal) setTimeout(()=>showModal('🎉','全部配对!','连连看完成',`+${window._mTotal*5} XP`), 500);
+    } else {
+      s.classList.add('wrong-flash'); el.classList.add('wrong-flash');
+      const wobj = curList.find(w=>w.en===el.dataset.id);
+      if(wobj) addWrong(wobj);
+      setTimeout(()=>{s.classList.remove('selected','wrong-flash'); el.classList.remove('wrong-flash');}, 400);
+    }
+    window._mSel = null;
+  } else { el.classList.add('selected'); window._mSel = el; }
+}
+
+function initScramble(){
+  window._sIdx=0; window._sScore=0; window._sAns=[];
+  renderScrWord();
+}
+
+function renderScrWord(){
+  const pool = curList.filter(w=>w.en.length>=3 && w.en.length<=12 && !/\s/.test(w.en)).sort(()=>Math.random()-.5);
+  if(!pool.length){ document.getElementById('gameArea').innerHTML = '<div class="sec-t">🧩 拼图拼词</div><p style="color:var(--t3)">当前话题无合适词,请切换</p>'; return; }
+  const w = pool[window._sIdx%pool.length];
+  window._sWord = w;
+  const letters = w.en.split('').sort(()=>Math.random()-.5);
+  window._sLetters = letters.map((l,i)=>({l,i,used:false}));
+  window._sAns = [];
+  document.getElementById('gameArea').innerHTML = `<div class="sec-t">🧩 拼图拼词</div><div class="scr-hint">提示:${w.zh}(${w.en.length}个字母)</div><div class="scr-answer" id="sAns">${w.en.split('').map(()=>'<div class="scr-slot"></div>').join('')}</div><div class="scr-letters" id="sLets">${letters.map((l,i)=>`<div class="scr-l" data-i="${i}" onclick="sPick(${i})">${l}</div>`).join('')}</div><div style="text-align:center"><button class="pill pill-ghost" onclick="sReset()">↺ 重置</button></div>`;
+}
+
+function sPick(i){
+  if(window._sLetters[i].used) return;
+  window._sLetters[i].used = true;
+  window._sAns.push({l:window._sLetters[i].l, i});
+  document.querySelectorAll('#sLets .scr-l')[i].classList.add('used');
+  renderSAns();
+  if(window._sAns.length === window._sWord.en.length){
+    const ans = window._sAns.map(a=>a.l).join('');
+    if(ans.toLowerCase() === window._sWord.en.toLowerCase()){
+      window._sScore++; xp+=8; updateHUD();
+      setTimeout(()=>{
+        window._sIdx++;
+        if(window._sIdx>=5) showModal('🧩','拼词完成!',`完成 ${window._sScore}/5 词`,`+${window._sScore*8} XP`);
+        else renderScrWord();
+      }, 600);
+    } else { addWrong(window._sWord); setTimeout(()=>sReset(), 600); }
+  }
+}
+
+function renderSAns(){
+  const ans = document.getElementById('sAns');
+  const total = window._sWord.en.length;
+  ans.innerHTML = '';
+  for(let i=0;i<total;i++){
+    if(i < window._sAns.length){
+      const d = document.createElement('div'); d.className='scr-a';
+      d.textContent = window._sAns[i].l;
+      d.onclick = ()=>sRemove(i);
+      ans.appendChild(d);
+    } else { ans.appendChild(Object.assign(document.createElement('div'),{className:'scr-slot'})); }
+  }
+}
+
+function sRemove(idx){
+  const removed = window._sAns.splice(idx,1)[0];
+  window._sLetters[removed.i].used = false;
+  document.querySelectorAll('#sLets .scr-l')[removed.i].classList.remove('used');
+  renderSAns();
+}
+
+function sReset(){
+  window._sLetters.forEach(l=>l.used=false);
+  window._sAns = [];
+  document.querySelectorAll('#sLets .scr-l').forEach(l=>l.classList.remove('used'));
+  renderSAns();
+}
+
+function initTimer(){
+  window._tTime=60; window._tScore=0;
+  window._tPool = ALL_WORDS.slice().sort(()=>Math.random()-.5);
+  window._tIdx = 0;
+  if(timerInterval) clearInterval(timerInterval);
+  document.getElementById('gameArea').innerHTML = `<div class="sec-t">⏱ 限时挑战</div><p style="font-size:13px;color:var(--t2);margin-bottom:16px">60秒内答对越多越好 · 所有话题混合</p><div class="timer-bar"><div class="timer-bg"><div class="timer-fill" id="tFill" style="width:100%;background:var(--acc)"></div></div><div class="timer-txt" id="tTxt">60</div><div class="timer-score" id="tScr">得分:0</div></div><div class="timer-q" id="tQ"></div><div class="mc-g" id="tOpts"></div>`;
+  renderTimerQ();
+  timerInterval = setInterval(()=>{
+    window._tTime--;
+    document.getElementById('tTxt').textContent = window._tTime;
+    document.getElementById('tFill').style.width = (window._tTime/60*100)+'%';
+    if(window._tTime<=10) document.getElementById('tFill').style.background = '#B8444A';
+    if(window._tTime<=0){
+      clearInterval(timerInterval);
+      showModal('⏱','时间到!',`答对 ${window._tScore} 题`,`+${window._tScore*5} XP`);
+      xp += window._tScore*5; updateHUD();
+    }
+  }, 1000);
+}
+
+function renderTimerQ(){
+  const w = window._tPool[window._tIdx%window._tPool.length];
+  window._tCurrent = w;
+  document.getElementById('tQ').innerHTML = `"<b>${w.en}</b>" 是什么意思?`;
+  const d = getDecoys(w.zh, 3);
+  const o = [w.zh,...d].sort(()=>Math.random()-.5);
+  document.getElementById('tOpts').innerHTML = o.map(x=>`<button class="mc-b" onclick="tChk(this,\`${x}\`,\`${w.zh}\`)">${x}</button>`).join('');
+}
+
+function tChk(btn,c,a){
+  document.querySelectorAll('#tOpts .mc-b').forEach(b=>{b.disabled=true;b.onclick=null;});
+  if(c===a){
+    btn.classList.add('correct'); window._tScore++;
+    document.getElementById('tScr').textContent = '得分:'+window._tScore;
+  } else {
+    btn.classList.add('wrong');
+    if(window._tCurrent) addWrong(window._tCurrent);
+  }
+  setTimeout(()=>{ window._tIdx++; renderTimerQ(); }, 400);
+}
+
+function showModal(emoji,title,sub,score){
+  document.getElementById('mEmoji').textContent = emoji;
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mSub').textContent = sub;
+  document.getElementById('mScore').textContent = score;
+  document.getElementById('modalBg').classList.add('show');
+}
+
+function closeModal(){ document.getElementById('modalBg').classList.remove('show'); }
+
+function buildCal(){
+  const done = [1,2,3,4,5,8,9,10,12,14,15,16,17,18,19,20];
+  document.getElementById('calG').innerHTML = Array.from({length:21},(_,i)=>{
+    const n = i+1;
+    return `<div class="cal-d${n===21?' today':done.includes(n)?' done':''}">${n}</div>`;
+  }).join('');
+}
+
+function updateHUD(){
+  document.getElementById('sbXP').textContent = xp;
+  document.getElementById('sX').textContent = xp;
+  document.getElementById('sW').textContent = learned;
+  const lvl = Math.floor(xp/500)+1;
+  const pct = (xp%500)/500*100;
+  document.getElementById('sbXpFill').style.width = pct+'%';
+  document.getElementById('hhFill').style.width = pct+'%';
+  document.getElementById('sbXpLbl').textContent = `Lv.${lvl} · ${xp%500} / 500 XP`;
+  document.getElementById('hhLbl').textContent = `Lv.${lvl} · ${xp} XP`;
+  const pl = document.getElementById('profLv');
+  if(pl) pl.textContent = `Level ${lvl} · ${['词汇新星','词汇探险者','词汇达人','词汇专家','词汇大师'][Math.min(lvl-1,4)]}`;
+}
+
+function toast(m){
+  const t = document.getElementById('toast');
+  t.textContent = m;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+init();
+</script>
+</body>
+</html>
